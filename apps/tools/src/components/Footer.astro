@@ -1,0 +1,10 @@
+---
+// Sib is kept on the props type for BaseLayout backwards-compat, but the
+// sibling link is no longer rendered — footer is just the "Made by" line.
+export interface Sib { label: string; href: string; }
+---
+<footer class="kami-footer">
+  <div class="kami-shell kami-footer-inner">
+    <span class="kami-made">Made by Kami Creative Studio</span>
+  </div>
+</footer>

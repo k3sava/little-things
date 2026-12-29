@@ -1,0 +1,399 @@
+/* ============================================================
+   SKIN: metro — "Windows 8 Start Screen"
+   RADICAL LAYOUT: sidebar on the left with the hero/title, tiles
+   sprawling to the right as a horizontal-scrolling field. Black bg
+   edge-to-edge, cyan accent rail, ultra-light type. This is the
+   real Metro design language — not a card grid.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600;800&display=swap');
+
+html[data-theme="metro"] {
+  --kami-bg: #000000; --kami-bg-grad: none;
+  --kami-surface: #000000; --kami-surface-2: #0c0c10; --kami-surface-3: #181820;
+  --kami-ink: #ffffff; --kami-ink-dim: #c0c0c8; --kami-ink-faint: #767676;
+  --kami-border: transparent; --kami-border-strong: rgba(255,255,255,.22);
+  --kami-accent: #00b7c3; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(0,183,195,.14);
+  --kami-glow: none; --kami-glow-strong: none; --kami-shadow: none;
+  --kami-radius: 0; --kami-radius-lg: 0; --kami-radius-pill: 0;
+  --kami-font-ui: 'Inter','Segoe UI', system-ui, sans-serif;
+  --kami-font-body: var(--kami-font-ui);
+  --kami-heading-case: lowercase; --kami-heading-weight: 100; --kami-tracking: -0.028em; --kami-leading: 1.4;
+  --kami-motion-base: 220ms; --kami-ease: cubic-bezier(.1, .9, .2, 1);
+  color-scheme: dark;
+}
+html[data-theme="metro"][data-mode="light"] {
+  --kami-bg: #f3f3f3;
+  --kami-surface: #f3f3f3; --kami-surface-2: #ffffff; --kami-surface-3: #e6e6e6;
+  --kami-ink: #000000; --kami-ink-dim: #404040; --kami-ink-faint: #767676;
+  --kami-border: transparent; --kami-border-strong: rgba(0,0,0,.22);
+  --kami-accent: #0078d4; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(0,120,212,.10);
+  color-scheme: light;
+}
+
+html[data-theme="metro"] body { letter-spacing: -.018em; }
+
+/* ── Top app bar — solid cyan rule under ──────────────── */
+html[data-theme="metro"] .kami-header {
+  backdrop-filter: none;
+  background: var(--kami-bg);
+  border-bottom: 2px solid var(--kami-accent);
+}
+html[data-theme="metro"] .kami-crumbs a,
+html[data-theme="metro"] .kami-crumbs span {
+  text-transform: lowercase; font-weight: 300; letter-spacing: 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUT REWRITE: kami-shell becomes a 2-column dashboard.
+   - Left rail: hero/section heads as a sticky sidebar
+   - Right field: cards as a panoramic mosaic
+   ════════════════════════════════════════════════════════════ */
+/* Default single-column layout. Only the /open hub (which carries a
+   .kami-hero) gets the 2-column dashboard, so the search/pills/grid on
+   the tools and toys indexes don't auto-place into broken cells. */
+html[data-theme="metro"] .kami-shell:has(.kami-hero) {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  max-width: none;
+  padding-inline: 2.5rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  html[data-theme="metro"] .kami-shell:has(.kami-hero) { grid-template-columns: 1fr; padding-inline: 1rem; }
+}
+
+/* Hero — left rail */
+html[data-theme="metro"] .kami-hero {
+  grid-column: 1;
+  position: sticky;
+  top: calc(var(--kami-header-h, 48px) + 1.6rem);
+  padding: 1.4rem 1.6rem 2rem 0;
+  border-right: 6px solid var(--kami-accent);
+  min-width: 0;
+}
+html[data-theme="metro"] .kami-hero h1 { overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  html[data-theme="metro"] .kami-hero {
+    position: static;
+    border-right: none;
+    border-bottom: 6px solid var(--kami-accent);
+    padding-right: 0; margin-right: 0;
+  }
+}
+html[data-theme="metro"] .kami-hero::before { display: none; }
+html[data-theme="metro"] .kami-eyebrow {
+  font-size: .68rem;
+  text-transform: lowercase;
+  letter-spacing: .12em;
+  color: var(--kami-accent);
+  font-weight: 600;
+  display: inline-block;
+  padding: .2rem .55rem;
+  background: var(--kami-accent-soft);
+  margin-bottom: .8rem;
+}
+html[data-theme="metro"] .kami-hero h1 {
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 100;
+  line-height: .92;
+  text-transform: lowercase;
+  letter-spacing: -.04em;
+  margin: .4rem 0 1.2rem;
+  max-width: 100%;
+}
+html[data-theme="metro"] .kami-sub-lg {
+  text-transform: lowercase;
+  color: var(--kami-ink-dim);
+  font-weight: 300;
+  font-size: .98rem;
+  line-height: 1.5;
+  max-width: 100%;
+}
+html[data-theme="metro"] .kami-badges {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .4rem;
+  margin-top: 1.4rem;
+}
+html[data-theme="metro"] .kami-badges li {
+  background: var(--kami-surface-2);
+  border: none;
+  border-left: 4px solid var(--kami-accent);
+  text-transform: lowercase;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: .82rem;
+  padding: .35rem .8rem;
+  width: 100%;
+}
+
+/* On the /open hub (which has .kami-hero) everything that isn't the
+   hero stacks in the right column. */
+html[data-theme="metro"] .kami-shell:has(.kami-hero) > section:not(.kami-hero),
+html[data-theme="metro"] .kami-shell:has(.kami-hero) > .kami-section {
+  grid-column: 2;
+}
+@media (max-width: 880px) {
+  html[data-theme="metro"] .kami-shell:has(.kami-hero) > section:not(.kami-hero) { grid-column: 1; }
+}
+
+/* Section heads — accent block above text */
+html[data-theme="metro"] .kami-section-h {
+  border: none;
+  border-top: none;
+  margin-top: 1rem;
+  padding-top: 0;
+  padding-bottom: 1rem;
+  display: flex; align-items: baseline; justify-content: space-between;
+  position: relative;
+}
+html[data-theme="metro"] .kami-shell > section + section .kami-section-h { margin-top: 2.5rem; }
+html[data-theme="metro"] .kami-section-h::before {
+  content: ""; position: absolute; left: 0; top: -.2rem; width: 60px; height: 4px;
+  background: var(--kami-accent);
+}
+html[data-theme="metro"] .kami-section-h h2 {
+  text-transform: lowercase;
+  font-weight: 100;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -.035em;
+  line-height: 1;
+  padding-top: .8rem;
+}
+html[data-theme="metro"] .kami-link {
+  text-transform: lowercase;
+  font-weight: 400;
+  color: var(--kami-accent);
+  border-bottom: 1px solid var(--kami-accent);
+}
+
+/* Tiles — true Metro mosaic, varied sizes via nth-child */
+html[data-theme="metro"] .kami-grid {
+  gap: 4px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  grid-auto-flow: dense;
+}
+@media (max-width: 1200px) { html[data-theme="metro"] .kami-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px)  { html[data-theme="metro"] .kami-grid { grid-template-columns: repeat(2, 1fr); } }
+/* Span rules removed — variable card content makes arbitrary nth-child spans
+   create layout breaks (tall orphaned cells, misaligned rows). Equal tiles. */
+
+html[data-theme="metro"] .kami-card {
+  background: var(--kami-surface-2);
+  border: none;
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+html[data-theme="metro"] .kami-card::after { display: none; }
+html[data-theme="metro"] .kami-card:hover {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  transform: scale(.98);
+}
+html[data-theme="metro"] .kami-card:hover .kami-card-desc,
+html[data-theme="metro"] .kami-card:hover .kami-card-tag { color: var(--kami-accent-ink); border-color: var(--kami-accent-ink); }
+html[data-theme="metro"] .kami-card-title {
+  text-transform: lowercase;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 200;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+html[data-theme="metro"] .kami-card-desc {
+  color: var(--kami-ink-dim);
+  font-size: .82rem;
+  font-weight: 300;
+  margin-top: .5rem;
+}
+html[data-theme="metro"] .kami-card-tag {
+  text-transform: lowercase;
+  letter-spacing: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--kami-accent);
+  padding: 0 .25rem .08rem;
+  font-weight: 400;
+  font-size: .7rem;
+  color: var(--kami-accent);
+  align-self: flex-start;
+  margin-top: .8rem;
+}
+
+/* ── Other surfaces remain flat tile-y ────────────────── */
+html[data-theme="metro"] .kami-titlebar {
+  border: none;
+  border-left: 6px solid var(--kami-accent);
+  padding: .4rem 0 1rem 1rem;
+  margin-bottom: 1.6rem;
+}
+html[data-theme="metro"] .kami-titlebar h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 100;
+  line-height: 1;
+  text-transform: lowercase;
+  letter-spacing: -.036em;
+}
+html[data-theme="metro"] .kami-sub {
+  text-transform: lowercase;
+  color: var(--kami-ink-dim);
+  font-size: 1rem;
+  font-weight: 300;
+  display: block;
+  margin-top: .4rem;
+}
+
+html[data-theme="metro"] .kami-pill {
+  background: var(--kami-surface-2);
+  border: none;
+  border-bottom: 2px solid transparent;
+  text-transform: lowercase;
+  font-weight: 400;
+  font-size: .82rem;
+  padding: .4rem 1rem;
+  letter-spacing: 0;
+}
+html[data-theme="metro"] .kami-pill:hover { background: var(--kami-surface-3); border-bottom-color: var(--kami-accent); }
+html[data-theme="metro"] .kami-pill[aria-pressed="true"],
+html[data-theme="metro"] .kami-pill[aria-checked="true"] {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-bottom-color: var(--kami-accent);
+}
+
+html[data-theme="metro"] .kami-btn {
+  border: none;
+  border-bottom: 2px solid var(--kami-border-strong);
+  text-transform: lowercase;
+  font-weight: 400;
+  background: var(--kami-surface-2);
+  border-radius: 0;
+  letter-spacing: 0;
+  padding: .55rem 1.2rem;
+}
+html[data-theme="metro"] .kami-btn:hover {
+  border-bottom-color: var(--kami-accent);
+  color: var(--kami-accent);
+}
+html[data-theme="metro"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+}
+html[data-theme="metro"] .kami-search {
+  background: var(--kami-surface-2);
+  border: none;
+  border-bottom: 2px solid var(--kami-border-strong);
+}
+html[data-theme="metro"] .kami-search:focus-within { border-bottom-color: var(--kami-accent); }
+
+/* Tool main + about — flat tile-shape stacked */
+html[data-theme="metro"] .kami-tool-main,
+html[data-theme="metro"] .kami-aside {
+  background: var(--kami-surface-2);
+  border: none;
+  border-top: 4px solid var(--kami-accent);
+  padding: 1.4rem 1.6rem;
+}
+html[data-theme="metro"] .kami-about {
+  border-top: 4px solid var(--kami-accent);
+  margin-top: 3rem;
+  padding-top: 2rem;
+}
+html[data-theme="metro"] .kami-about h2 {
+  text-transform: lowercase;
+  font-weight: 100;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -.03em;
+}
+html[data-theme="metro"] .kami-about h3 {
+  text-transform: lowercase;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--kami-accent);
+  margin-top: 1.4rem;
+}
+html[data-theme="metro"] .kami-about p,
+html[data-theme="metro"] .kami-about ol,
+html[data-theme="metro"] .kami-about ul {
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Inputs */
+html[data-theme="metro"] .kami-input,
+html[data-theme="metro"] .kami-textarea {
+  background: var(--kami-surface-2);
+  border: none;
+  border-bottom: 2px solid var(--kami-border-strong);
+  font-weight: 300;
+}
+html[data-theme="metro"] .kami-input:focus,
+html[data-theme="metro"] .kami-textarea:focus { border-bottom-color: var(--kami-accent); box-shadow: none; }
+html[data-theme="metro"] .kami-out {
+  background: var(--kami-surface-2);
+  border: none;
+  border-left: 4px solid var(--kami-accent);
+  font-family: 'Consolas', 'Inter', monospace;
+}
+
+/* Stats */
+html[data-theme="metro"] .kami-stat {
+  background: var(--kami-surface-2);
+  border: none;
+  border-bottom: 4px solid var(--kami-accent);
+  padding: 1rem 1.1rem;
+}
+html[data-theme="metro"] .kami-stat b { font-weight: 100; font-size: 1.8rem; letter-spacing: -.04em; }
+html[data-theme="metro"] .kami-stat span { text-transform: lowercase; letter-spacing: 0; font-weight: 400; font-size: .72rem; }
+
+/* Help overlay */
+html[data-theme="metro"] .kami-help-card {
+  background: var(--kami-surface-2);
+  border: none;
+  border-top: 6px solid var(--kami-accent);
+  padding: 1.8rem;
+}
+html[data-theme="metro"] .kami-help-h h3 {
+  text-transform: lowercase;
+  font-weight: 100;
+  font-size: 1.8rem;
+  letter-spacing: -.025em;
+}
+html[data-theme="metro"] .kami-help-section h4 {
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: .82rem;
+  color: var(--kami-accent);
+}
+html[data-theme="metro"] .kami-shortcut kbd {
+  background: var(--kami-surface-3);
+  border: none;
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+}
+
+html[data-theme="metro"] .kami-meta-tag {
+  border: none;
+  border-left: 3px solid var(--kami-accent);
+  background: transparent;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  padding: 0 .55rem;
+}
+html[data-theme="metro"] .kami-footer {
+  border-top: 2px solid var(--kami-accent);
+  background: var(--kami-bg);
+}
+html[data-theme="metro"] .kami-footer-inner {
+  text-transform: lowercase;
+  font-weight: 300;
+  letter-spacing: 0;
+}

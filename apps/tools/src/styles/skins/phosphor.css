@@ -1,0 +1,197 @@
+/* ============================================================
+   SKIN: phosphor — "Modern terminal"
+   Dark mint-on-near-black baseline lives in contract.css :root.
+   This file: the light-mode flip + every structural flourish that
+   makes phosphor feel like a single, intentional surface — soft
+   accent glow on dark, hairline rules, mono everywhere, sentence
+   case, no capsule chips. Tokens stay the contract values (4/6/6);
+   we don't override radius here, so geometry stays uniform.
+   ============================================================ */
+
+html[data-theme="phosphor"] { color-scheme: dark; }
+
+html[data-theme="phosphor"][data-mode="light"],
+html:not([data-theme])[data-mode="light"] {
+  --kami-bg:            #eef3f0;
+  --kami-bg-grad:       none;
+  --kami-surface:       #ffffff;
+  --kami-surface-2:     #f4f8f6;
+  --kami-surface-3:     #e7f0ea;
+
+  --kami-ink:           #0c5a3e;
+  --kami-ink-dim:       #5f8475;
+  --kami-ink-faint:     #93b0a4;
+
+  --kami-border:        rgba(12,90,62,.20);
+  --kami-border-strong: rgba(12,90,62,.38);
+
+  --kami-accent:        #0a9c66;
+  --kami-accent-ink:    #ffffff;
+  --kami-accent-soft:   rgba(10,156,102,.12);
+
+  --kami-glow:          none;
+  --kami-glow-strong:   none;
+  --kami-shadow:        0 8px 30px rgba(20,60,45,.10);
+
+  color-scheme: light;
+}
+
+/* ── Phosphor flourishes (dark mode only — glow reads as noise on light) ── */
+
+/* Brand/active glyphs carry the signature CRT-bloom glow */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-glow,
+html:not([data-theme]):not([data-mode="light"]) .kami-glow {
+  text-shadow: var(--kami-glow-strong);
+}
+
+/* Hero & section titles — mono presence with a faint phosphor bloom */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-hero h1,
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-titlebar h1,
+html:not([data-theme]):not([data-mode="light"]) .kami-hero h1,
+html:not([data-theme]):not([data-mode="light"]) .kami-titlebar h1 {
+  text-shadow: 0 0 12px rgba(93,242,166,.22);
+  letter-spacing: -0.01em;
+}
+
+/* Section dividers — let the top border carry an accent hairline */
+html[data-theme="phosphor"] .kami-section-h,
+html:not([data-theme]) .kami-section-h {
+  border-top-color: var(--kami-border-strong);
+}
+
+/* Cards — phosphor hover: glow > heavy shadow */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card:hover,
+html:not([data-theme]):not([data-mode="light"]) .kami-card:hover {
+  box-shadow: 0 0 0 1px var(--kami-border-strong), 0 0 18px rgba(93,242,166,.15);
+}
+html[data-theme="phosphor"][data-mode="light"] .kami-card:hover,
+html:not([data-theme])[data-mode="light"] .kami-card:hover {
+  box-shadow: 0 4px 14px rgba(20,60,45,.08);
+}
+
+/* Card tag — mono caps + soft phosphor on dark */
+html[data-theme="phosphor"] .kami-card-tag,
+html:not([data-theme]) .kami-card-tag {
+  font-family: var(--kami-font-mono);
+  letter-spacing: .08em;
+}
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card-tag,
+html:not([data-theme]):not([data-mode="light"]) .kami-card-tag {
+  text-shadow: var(--kami-glow);
+}
+
+/* Primary button — full phosphor identity */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-btn.is-primary,
+html:not([data-theme]):not([data-mode="light"]) .kami-btn.is-primary {
+  box-shadow: var(--kami-glow-strong);
+}
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-btn.is-primary:hover,
+html:not([data-theme]):not([data-mode="light"]) .kami-btn.is-primary:hover {
+  box-shadow: 0 0 16px rgba(93,242,166,.55);
+}
+
+/* Active filter pill — sits in the same family as everything else */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-pill[aria-pressed="true"],
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-pill[aria-checked="true"],
+html:not([data-theme]):not([data-mode="light"]) .kami-pill[aria-pressed="true"],
+html:not([data-theme]):not([data-mode="light"]) .kami-pill[aria-checked="true"] {
+  box-shadow: var(--kami-glow-strong);
+}
+
+/* Inputs — phosphor focus ring (replaces the pale soft ring) */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-input:focus,
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-textarea:focus,
+html:not([data-theme]):not([data-mode="light"]) .kami-input:focus,
+html:not([data-theme]):not([data-mode="light"]) .kami-textarea:focus {
+  box-shadow: 0 0 0 1px var(--kami-accent), 0 0 14px rgba(93,242,166,.20);
+}
+
+/* Header — thin accent rule under the bar gives the "boot-up" feel */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-header,
+html:not([data-theme]):not([data-mode="light"]) .kami-header {
+  border-bottom-color: var(--kami-border-strong);
+  box-shadow: 0 1px 0 rgba(93,242,166,.08);
+}
+
+/* Stats — number value glows */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-stat b,
+html:not([data-theme]):not([data-mode="light"]) .kami-stat b {
+  text-shadow: var(--kami-glow-strong);
+}
+
+/* Badges (trust signals on hero) — tight mono, all caps */
+html[data-theme="phosphor"] .kami-badges li,
+html:not([data-theme]) .kami-badges li {
+  font-family: var(--kami-font-mono);
+  letter-spacing: .06em;
+}
+
+/* Eyebrow line — adds a leading hairline like a CRT prompt */
+html[data-theme="phosphor"] .kami-eyebrow,
+html:not([data-theme]) .kami-eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+html[data-theme="phosphor"] .kami-eyebrow::before,
+html:not([data-theme]) .kami-eyebrow::before {
+  content: ""; width: 18px; height: 1px; background: var(--kami-accent); opacity: .7;
+}
+
+/* Selection — true terminal feel */
+html[data-theme="phosphor"]:not([data-mode="light"]) ::selection,
+html:not([data-theme]):not([data-mode="light"]) ::selection {
+  background: rgba(93,242,166,.30); color: var(--kami-ink);
+}
+
+/* Faint CRT scanlines (dark only). 0.02 alpha — visible only on light surfaces;
+   reads as a slight horizontal grain. Sits behind everything via z-index:-1. */
+html[data-theme="phosphor"]:not([data-mode="light"]) body::after,
+html:not([data-theme]):not([data-mode="light"]) body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(93,242,166,.018) 0,
+    rgba(93,242,166,.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Cards — stronger phosphor presence on hover */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card,
+html:not([data-theme]):not([data-mode="light"]) .kami-card {
+  position: relative;
+}
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card::before,
+html:not([data-theme]):not([data-mode="light"]) .kami-card::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 0;
+  background: var(--kami-accent);
+  box-shadow: var(--kami-glow-strong);
+  transition: height var(--kami-motion-base) var(--kami-ease);
+}
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card:hover::before,
+html:not([data-theme]):not([data-mode="light"]) .kami-card:hover::before {
+  height: 100%;
+}
+
+/* Section heads — corner bracket [   ] feel */
+html[data-theme="phosphor"] .kami-section-h h2::before,
+html:not([data-theme]) .kami-section-h h2::before {
+  content: "// "; color: var(--kami-accent); font-weight: 400;
+}
+
+/* Pills — Show count in accent + glow on active */
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-card-tag,
+html:not([data-theme]):not([data-mode="light"]) .kami-card-tag {
+  border-color: var(--kami-accent);
+  background: var(--kami-accent-soft);
+}
+
+/* Buttons — primary button pulses on focus */
+@keyframes kami-phosphor-pulse {
+  0%, 100% { box-shadow: var(--kami-glow-strong); }
+  50% { box-shadow: 0 0 18px rgba(93,242,166,.65); }
+}
+html[data-theme="phosphor"]:not([data-mode="light"]) .kami-btn.is-primary:focus-visible,
+html:not([data-theme]):not([data-mode="light"]) .kami-btn.is-primary:focus-visible {
+  animation: kami-phosphor-pulse 1.6s ease-in-out infinite;
+}

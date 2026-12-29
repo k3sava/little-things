@@ -1,0 +1,309 @@
+/* ============================================================
+   SKIN: brutalist — "Concrete Press"
+   Stark monochrome with magenta accent. 2px black hard borders.
+   Heavy offset shadows. Mono uppercase. Zero motion. Photocopy
+   paper grain background. Cards tilt on hover. The most overtly
+   structural skin — pushes pure black/white/magenta to limits.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+html[data-theme="brutalist"] {
+  --kami-bg: #0c0c0c; --kami-bg-grad: none;
+  --kami-surface: #161616; --kami-surface-2: #0c0c0c; --kami-surface-3: #1f1f1f;
+  --kami-ink: #ffffff; --kami-ink-dim: #b3b3b3; --kami-ink-faint: #7a7a7a;
+  --kami-border: #ffffff; --kami-border-strong: #ffffff;
+  --kami-accent: #ff2bd6; --kami-accent-ink: #000000; --kami-accent-soft: rgba(255,43,214,.18);
+  --kami-glow: none; --kami-glow-strong: none;
+  --kami-shadow: 6px 6px 0 #ffffff;
+  --kami-radius: 0; --kami-radius-lg: 0; --kami-radius-pill: 0;
+  --kami-font-mono: 'Space Mono', 'Courier New', monospace;
+  --kami-font-ui: var(--kami-font-mono); --kami-font-body: var(--kami-font-mono);
+  --kami-heading-case: uppercase; --kami-heading-weight: 700; --kami-tracking: .02em;
+  --kami-motion-fast: 0ms; --kami-motion-base: 0ms; --kami-motion-slow: 0ms; --kami-ease: steps(1);
+  color-scheme: dark;
+}
+html[data-theme="brutalist"][data-mode="light"] {
+  --kami-bg: #ffffff;
+  --kami-surface: #ffffff; --kami-surface-2: #f2f2f2; --kami-surface-3: #e8e8e8;
+  --kami-ink: #000000; --kami-ink-dim: #333333; --kami-ink-faint: #666666;
+  --kami-border: #000000; --kami-border-strong: #000000;
+  --kami-accent: #e60ec0; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(230,14,192,.12);
+  --kami-shadow: 6px 6px 0 #000000;
+  color-scheme: light;
+}
+
+/* Photocopy paper-grain texture */
+html[data-theme="brutalist"] body {
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 4px, currentColor 4px 4.5px),
+    repeating-linear-gradient(0deg, transparent 0 3px, currentColor 3px 3.2px);
+  background-blend-mode: overlay;
+  background-attachment: fixed;
+  background-size: 8px 8px, 6px 6px;
+}
+html[data-theme="brutalist"] body { color: var(--kami-ink); background-color: var(--kami-bg); }
+
+/* Header — heavy bordered bar */
+html[data-theme="brutalist"] .kami-header {
+  background: var(--kami-bg);
+  backdrop-filter: none;
+  border-bottom: 4px solid var(--kami-border);
+}
+html[data-theme="brutalist"] .kami-theme-btn {
+  border: 2px solid var(--kami-border);
+  box-shadow: 3px 3px 0 var(--kami-border);
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+}
+html[data-theme="brutalist"] .kami-iconbtn {
+  border: 2px solid transparent;
+  font-weight: 700;
+}
+html[data-theme="brutalist"] .kami-iconbtn:hover { border-color: var(--kami-border); box-shadow: 3px 3px 0 var(--kami-border); }
+html[data-theme="brutalist"] .kami-crumbs a,
+html[data-theme="brutalist"] .kami-crumbs span { font-weight: 700; text-transform: uppercase; }
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUT REWRITE: brutalist becomes a 2-column manifesto poster.
+   - Hero splits into eyebrow/title on the LEFT and badges/sub on
+     the RIGHT, separated by a heavy 4px black rule.
+   - The shell sits flush against a heavy left rail.
+   - Section heads are stamped with a numbered tab.
+   ════════════════════════════════════════════════════════════ */
+html[data-theme="brutalist"] .kami-shell {
+  border-left: 4px solid var(--kami-border);
+  padding-inline: clamp(1.2rem, 3vw, 2rem);
+}
+
+/* Hero — 2-column manifesto */
+html[data-theme="brutalist"] .kami-hero {
+  border-block: 4px solid var(--kami-border);
+  padding: 2rem;
+  position: relative;
+  background: var(--kami-surface);
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 2fr 4px 1fr;
+  column-gap: 2rem;
+  align-items: stretch;
+}
+html[data-theme="brutalist"] .kami-hero .kami-eyebrow { grid-column: 1; align-self: start; }
+html[data-theme="brutalist"] .kami-hero h1 { grid-column: 1; }
+html[data-theme="brutalist"] .kami-hero::after {
+  content: ""; grid-column: 2; background: var(--kami-border); width: 4px; align-self: stretch;
+}
+html[data-theme="brutalist"] .kami-hero .kami-sub-lg { grid-column: 3; align-self: end; padding-bottom: 0; }
+html[data-theme="brutalist"] .kami-hero .kami-badges { grid-column: 3; align-self: end; flex-direction: column; align-items: flex-start; gap: .5rem; margin-top: 1rem; }
+@media (max-width: 720px) {
+  html[data-theme="brutalist"] .kami-hero { grid-template-columns: 1fr; }
+  html[data-theme="brutalist"] .kami-hero::after { display: none; }
+  html[data-theme="brutalist"] .kami-hero > * { grid-column: 1 !important; }
+}
+html[data-theme="brutalist"] .kami-hero::before {
+  /* Magenta block bleeds out from the bottom-left corner behind the type. */
+  content: ""; position: absolute; left: -6px; bottom: -6px;
+  width: 35%; height: 50%;
+  background: var(--kami-accent);
+  z-index: -1;
+}
+html[data-theme="brutalist"] .kami-eyebrow {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: .2rem .55rem;
+  box-shadow: 3px 3px 0 var(--kami-border);
+  display: inline-block;
+}
+html[data-theme="brutalist"] .kami-hero h1 {
+  font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+html[data-theme="brutalist"] .kami-sub-lg { font-weight: 400; }
+html[data-theme="brutalist"] .kami-badges li {
+  border: 2px solid var(--kami-border);
+  box-shadow: 3px 3px 0 var(--kami-border);
+  background: var(--kami-surface);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Title band */
+html[data-theme="brutalist"] .kami-titlebar { border-bottom-width: 4px; padding-block: 1rem 1.6rem; margin-bottom: 2rem; }
+html[data-theme="brutalist"] .kami-titlebar h1 { font-weight: 800; }
+
+/* Section heads — numbered stamp tab */
+html[data-theme="brutalist"] .kami-shell { counter-reset: brt-section; }
+html[data-theme="brutalist"] .kami-section-h {
+  border-top: 4px solid var(--kami-border);
+  padding-top: 1.6rem;
+  margin-top: 2.4rem;
+  position: relative;
+}
+html[data-theme="brutalist"] .kami-section-h::before {
+  counter-increment: brt-section;
+  content: "§" counter(brt-section);
+  position: absolute; top: -1.1rem; left: 0;
+  background: var(--kami-accent); color: var(--kami-accent-ink);
+  padding: .15rem .55rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  box-shadow: 3px 3px 0 var(--kami-border);
+}
+html[data-theme="brutalist"] .kami-section-h h2 { font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+
+/* ─── LAYOUT REWRITE: Constructivist collage ───────────────
+   Cards rotate at deterministic angles per nth-child so the grid
+   reads like a torn-out paste-up. Hover snaps them straight. The
+   grid gets generous gap so the rotations don't collide.
+   ───────────────────────────────────────────────────────── */
+html[data-theme="brutalist"] .kami-grid { gap: 1.8rem 1.2rem; padding: .5rem; }
+html[data-theme="brutalist"] .kami-card { transform-origin: 50% 50%; transition: transform 0ms; }
+html[data-theme="brutalist"] .kami-grid > .kami-card:nth-child(4n+1) { transform: rotate(-.8deg); }
+html[data-theme="brutalist"] .kami-grid > .kami-card:nth-child(4n+2) { transform: rotate(.5deg); }
+html[data-theme="brutalist"] .kami-grid > .kami-card:nth-child(4n+3) { transform: rotate(-.3deg) translateY(4px); }
+html[data-theme="brutalist"] .kami-grid > .kami-card:nth-child(4n+4) { transform: rotate(.9deg) translateY(-3px); }
+html[data-theme="brutalist"] .kami-grid > .kami-card:hover { transform: rotate(0) translate(-3px,-3px) scale(1.01); }
+html[data-theme="brutalist"] .kami-card {
+  border: 2px solid var(--kami-border);
+  box-shadow: 6px 6px 0 var(--kami-border);
+  background: var(--kami-surface);
+  padding: 1.2rem;
+  transition: transform 0ms, box-shadow 0ms;
+}
+html[data-theme="brutalist"] .kami-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--kami-accent);
+  border-color: var(--kami-accent);
+}
+html[data-theme="brutalist"] .kami-card-title { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: 1rem; }
+html[data-theme="brutalist"] .kami-card-desc { font-weight: 400; font-size: .9rem; line-height: 1.55; }
+html[data-theme="brutalist"] .kami-card-tag {
+  border: 2px solid var(--kami-accent);
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: .12rem .45rem;
+}
+
+/* Pills — square blocks */
+html[data-theme="brutalist"] .kami-pill {
+  border: 2px solid var(--kami-border);
+  box-shadow: 2px 2px 0 var(--kami-border);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .3rem .8rem;
+}
+html[data-theme="brutalist"] .kami-pill:hover { box-shadow: 4px 4px 0 var(--kami-border); transform: translate(-1px,-1px); }
+html[data-theme="brutalist"] .kami-pill[aria-pressed="true"],
+html[data-theme="brutalist"] .kami-pill[aria-checked="true"] {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+  box-shadow: 3px 3px 0 var(--kami-border);
+}
+
+/* Buttons */
+html[data-theme="brutalist"] .kami-btn {
+  border: 2px solid var(--kami-border);
+  box-shadow: 3px 3px 0 var(--kami-border);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+html[data-theme="brutalist"] .kami-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--kami-border); }
+html[data-theme="brutalist"] .kami-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--kami-border); }
+html[data-theme="brutalist"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-border);
+}
+
+/* Inputs */
+html[data-theme="brutalist"] .kami-input,
+html[data-theme="brutalist"] .kami-textarea,
+html[data-theme="brutalist"] .kami-search {
+  border: 2px solid var(--kami-border);
+  box-shadow: 3px 3px 0 var(--kami-border);
+  background: var(--kami-surface);
+}
+html[data-theme="brutalist"] .kami-input:focus,
+html[data-theme="brutalist"] .kami-textarea:focus { border-color: var(--kami-accent); box-shadow: 3px 3px 0 var(--kami-accent); }
+html[data-theme="brutalist"] .kami-out {
+  border: 2px solid var(--kami-border);
+  box-shadow: 3px 3px 0 var(--kami-border);
+  background: var(--kami-surface-2);
+}
+
+/* Tool main + about */
+html[data-theme="brutalist"] .kami-tool-main,
+html[data-theme="brutalist"] .kami-aside {
+  border: 2px solid var(--kami-border);
+  box-shadow: 6px 6px 0 var(--kami-border);
+  background: var(--kami-surface);
+  padding: 1.4rem;
+}
+html[data-theme="brutalist"] .kami-about {
+  border-top: 4px solid var(--kami-border);
+  margin-top: 2.5rem;
+  padding-top: 1.6rem;
+}
+html[data-theme="brutalist"] .kami-about h2,
+html[data-theme="brutalist"] .kami-about h3 { text-transform: uppercase; font-weight: 700; }
+
+/* Stats */
+html[data-theme="brutalist"] .kami-stat {
+  border: 2px solid var(--kami-border);
+  box-shadow: 4px 4px 0 var(--kami-border);
+  background: var(--kami-surface);
+}
+html[data-theme="brutalist"] .kami-stat b { font-weight: 800; }
+html[data-theme="brutalist"] .kami-stat span { text-transform: uppercase; font-weight: 700; }
+
+/* Help overlay */
+html[data-theme="brutalist"] .kami-help-card {
+  border: 2px solid var(--kami-border);
+  box-shadow: 10px 10px 0 var(--kami-accent);
+  background: var(--kami-surface);
+  padding: 1.6rem;
+}
+html[data-theme="brutalist"] .kami-help-h h3 { text-transform: uppercase; font-weight: 800; }
+html[data-theme="brutalist"] .kami-help-section h4 {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  padding: .1rem .45rem;
+  display: inline-block;
+  font-weight: 700;
+}
+html[data-theme="brutalist"] .kami-shortcut kbd {
+  border: 2px solid var(--kami-border);
+  box-shadow: 2px 2px 0 var(--kami-border);
+  background: var(--kami-surface-2);
+  font-weight: 700;
+}
+
+/* Meta + footer */
+html[data-theme="brutalist"] .kami-meta-tag {
+  border: 2px solid var(--kami-border);
+  background: var(--kami-surface);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+html[data-theme="brutalist"] .kami-footer {
+  border-top: 4px solid var(--kami-border);
+  background: var(--kami-surface);
+}
+html[data-theme="brutalist"] .kami-footer-inner {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .04em;
+}

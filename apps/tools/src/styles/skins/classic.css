@@ -1,0 +1,257 @@
+/* ============================================================
+   SKIN: classic — "System"
+   Apple HIG inheritance: SF Pro / system sans, generous spacing,
+   subtle translucent toolbar, sapphire-blue accent, restrained
+   rounded corners, soft shadows. The structural rethink is calm —
+   first-party-app polish: every surface has a soft cushion, every
+   interaction has a smooth spring.
+   ============================================================ */
+
+html[data-theme="classic"] {
+  --kami-bg: #1c1c1e; --kami-bg-grad: none;
+  --kami-surface: #2c2c2e; --kami-surface-2: #232325; --kami-surface-3: #3a3a3c;
+  --kami-ink: #f5f5f7; --kami-ink-dim: #b3b3b8; --kami-ink-faint: #7d7d82;
+  --kami-border: #3a3a3f; --kami-border-strong: #55555a;
+  --kami-accent: #0a84ff; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(10,132,255,.18);
+  --kami-glow: none; --kami-glow-strong: none;
+  --kami-shadow: 0 8px 30px rgba(0,0,0,.45);
+  --kami-radius: 6px; --kami-radius-lg: 10px; --kami-radius-pill: 999px;
+  --kami-font-ui: -apple-system, BlinkMacSystemFont, system-ui, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --kami-font-body: var(--kami-font-ui);
+  --kami-heading-case: none; --kami-heading-weight: 600; --kami-tracking: -0.018em; --kami-leading: 1.55;
+  --kami-motion-fast: 150ms; --kami-motion-base: 220ms; --kami-motion-slow: 360ms;
+  --kami-ease: cubic-bezier(.25, .1, .25, 1);
+  color-scheme: dark;
+}
+html[data-theme="classic"][data-mode="light"] {
+  --kami-bg: #f5f5f7;
+  --kami-surface: #ffffff; --kami-surface-2: #fbfbfd; --kami-surface-3: #ebebee;
+  --kami-ink: #1d1d1f; --kami-ink-dim: #525252; --kami-ink-faint: #8e8e93;
+  --kami-border: #e5e5ea; --kami-border-strong: #c7c7cc;
+  --kami-accent: #0071e3; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(0,113,227,.10);
+  --kami-shadow: 0 1px 3px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06);
+  color-scheme: light;
+}
+
+html[data-theme="classic"] body { background: var(--kami-bg); }
+
+/* macOS-style translucent toolbar */
+html[data-theme="classic"] .kami-header {
+  background: color-mix(in srgb, var(--kami-bg) 70%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--kami-border);
+}
+html[data-theme="classic"] .kami-theme-btn { background: var(--kami-surface); }
+html[data-theme="classic"] .kami-crumbs a,
+html[data-theme="classic"] .kami-crumbs span { font-weight: 500; letter-spacing: -.005em; }
+
+/* Hero */
+html[data-theme="classic"] .kami-hero { padding-block: 2rem 2.6rem; }
+html[data-theme="classic"] .kami-eyebrow {
+  font-weight: 600;
+  color: var(--kami-accent);
+  letter-spacing: .04em;
+}
+html[data-theme="classic"] .kami-hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.8vw, 3.6rem);
+  letter-spacing: -.028em;
+  line-height: 1.05;
+}
+/* Inside the sticky sidebar variant the column is narrow, so dial the
+   heading down so it doesn't wrap to seven stacked words. */
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-hero h1 {
+  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-hero .kami-sub-lg {
+  font-size: .92rem;
+}
+html[data-theme="classic"] .kami-sub-lg { font-weight: 400; color: var(--kami-ink-dim); }
+html[data-theme="classic"] .kami-badges li {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 999px;
+  font-weight: 500;
+  padding: .3rem .75rem;
+  font-size: .74rem;
+  letter-spacing: -.003em;
+  text-transform: none;
+}
+
+/* Title band */
+html[data-theme="classic"] .kami-titlebar { border-bottom: 1px solid var(--kami-border); padding-block: 1.2rem 1.4rem; }
+html[data-theme="classic"] .kami-titlebar h1 { letter-spacing: -.025em; font-weight: 600; }
+
+/* Section heads */
+html[data-theme="classic"] .kami-section-h {
+  border-top: 1px solid var(--kami-border);
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+}
+html[data-theme="classic"] .kami-section-h h2 { font-weight: 600; letter-spacing: -.02em; }
+
+/* ─── LAYOUT: macOS sidebar window ────────────────────────
+   The /open hub gets a true macOS-style sidebar+content split:
+   hero sticks to a translucent vibrant sidebar on the left,
+   section content scrolls in a content panel on the right.
+   Tools/toys indexes stay single-column but get the same
+   continuous-corner rounded "window" framing.
+   ──────────────────────────────────────────────────────── */
+html[data-theme="classic"] .kami-shell:has(.kami-hero) {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  column-gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  html[data-theme="classic"] .kami-shell:has(.kami-hero) { grid-template-columns: 1fr; }
+}
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-hero {
+  grid-column: 1; grid-row: 1 / span 99;
+  position: sticky;
+  top: calc(var(--kami-header-h, 48px) + 1.4rem);
+  background: color-mix(in srgb, var(--kami-surface) 80%, transparent);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border: 1px solid var(--kami-border);
+  border-radius: 16px;
+  padding: 1.4rem 1.4rem 1.6rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 12px 28px rgba(0,0,0,.10);
+}
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-hero::before {
+  /* Traffic-light dots top-left */
+  content: ""; display: block;
+  width: 52px; height: 12px;
+  background:
+    radial-gradient(circle 6px at 6px 6px, #ff5f57 0 5.5px, transparent 6px),
+    radial-gradient(circle 6px at 26px 6px, #febc2e 0 5.5px, transparent 6px),
+    radial-gradient(circle 6px at 46px 6px, #28c840 0 5.5px, transparent 6px);
+  margin-bottom: 1rem;
+}
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > section:not(.kami-hero),
+html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-section {
+  grid-column: 2;
+}
+@media (max-width: 880px) {
+  html[data-theme="classic"] .kami-shell:has(.kami-hero) > .kami-hero { position: static; }
+  html[data-theme="classic"] .kami-shell:has(.kami-hero) > section:not(.kami-hero) { grid-column: 1; }
+}
+
+/* Cards — Big Sur soft cushions with continuous corners */
+html[data-theme="classic"] .kami-grid { gap: .85rem; }
+html[data-theme="classic"] .kami-card {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  padding: 1.2rem 1.3rem;
+}
+html[data-theme="classic"] .kami-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.14);
+  border-color: var(--kami-border-strong);
+}
+html[data-theme="classic"] .kami-card-title { font-weight: 600; letter-spacing: -.012em; }
+html[data-theme="classic"] .kami-card-desc { color: var(--kami-ink-dim); }
+html[data-theme="classic"] .kami-card-tag {
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent);
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: .7rem;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+}
+
+/* Pills + buttons */
+html[data-theme="classic"] .kami-pill {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  font-weight: 500;
+  letter-spacing: -.003em;
+  padding: .35rem .9rem;
+}
+html[data-theme="classic"] .kami-pill[aria-pressed="true"],
+html[data-theme="classic"] .kami-pill[aria-checked="true"] {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+}
+html[data-theme="classic"] .kami-btn {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  font-weight: 500;
+  letter-spacing: -.003em;
+}
+html[data-theme="classic"] .kami-btn:hover { background: var(--kami-surface-3); }
+html[data-theme="classic"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+  font-weight: 600;
+}
+html[data-theme="classic"] .kami-btn.is-primary:hover { filter: brightness(1.06); }
+
+/* Inputs */
+html[data-theme="classic"] .kami-input,
+html[data-theme="classic"] .kami-textarea {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 8px;
+}
+html[data-theme="classic"] .kami-input:focus,
+html[data-theme="classic"] .kami-textarea:focus {
+  border-color: var(--kami-accent);
+  box-shadow: 0 0 0 3px var(--kami-accent-soft);
+}
+html[data-theme="classic"] .kami-search {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 999px;
+}
+html[data-theme="classic"] .kami-out {
+  background: var(--kami-surface);
+  font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+}
+
+/* Tool main + about */
+html[data-theme="classic"] .kami-tool-main {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  padding: 1.4rem 1.5rem;
+}
+html[data-theme="classic"] .kami-aside {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* Help overlay */
+html[data-theme="classic"] .kami-help-card {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.20);
+  padding: 1.5rem 1.6rem;
+}
+html[data-theme="classic"] .kami-help-section h4 { font-weight: 600; color: var(--kami-accent); letter-spacing: 0; }
+html[data-theme="classic"] .kami-shortcut kbd { background: var(--kami-surface-3); border-radius: 6px; font-family: 'SF Mono', monospace; }
+
+/* Stats */
+html[data-theme="classic"] .kami-stat { background: var(--kami-surface); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+html[data-theme="classic"] .kami-stat b { font-weight: 600; letter-spacing: -.02em; }
+
+/* Footer */
+html[data-theme="classic"] .kami-footer {
+  border-top: 1px solid var(--kami-border);
+  background: var(--kami-surface);
+}
+html[data-theme="classic"] .kami-footer-inner { font-weight: 400; letter-spacing: -.003em; }

@@ -1,0 +1,267 @@
+---
+import BaseLayout from '@/components/BaseLayout.astro';
+import { TOOLS, COLLECTIONS, toolBySlug, relatedTools } from '@/lib/catalog/tools';
+import { withBase } from '@/lib/url';
+import CaseConverter from '@/components/tools/CaseConverter.tsx';
+import CharacterCounter from '@/components/tools/CharacterCounter.tsx';
+import JsonFormatter from '@/components/tools/JsonFormatter.tsx';
+import Base64 from '@/components/tools/Base64.tsx';
+import UrlEncoder from '@/components/tools/UrlEncoder.tsx';
+import HashGenerator from '@/components/tools/HashGenerator.tsx';
+import UuidGenerator from '@/components/tools/UuidGenerator.tsx';
+import Timestamp from '@/components/tools/Timestamp.tsx';
+import ColorConverter from '@/components/tools/ColorConverter.tsx';
+import Contrast from '@/components/tools/Contrast.tsx';
+import LoremIpsum from '@/components/tools/LoremIpsum.tsx';
+import TextCleaner from '@/components/tools/TextCleaner.tsx';
+import YearProgress from '@/components/tools/YearProgress.tsx';
+import MeetingCost from '@/components/tools/MeetingCost.tsx';
+import Caffeine from '@/components/tools/Caffeine.tsx';
+import RealAge from '@/components/tools/RealAge.tsx';
+import FindReplace from '@/components/tools/FindReplace.tsx';
+import RegexTester from '@/components/tools/RegexTester.tsx';
+import JwtDecoder from '@/components/tools/JwtDecoder.tsx';
+import WordFrequency from '@/components/tools/WordFrequency.tsx';
+import ReadabilityScorer from '@/components/tools/ReadabilityScorer.tsx';
+import RiceCalculator from '@/components/tools/RiceCalculator.tsx';
+import AbTestCalculator from '@/components/tools/AbTestCalculator.tsx';
+import UtmBuilder from '@/components/tools/UtmBuilder.tsx';
+import HeadlineAnalyzer from '@/components/tools/HeadlineAnalyzer.tsx';
+import BoxShadow from '@/components/tools/BoxShadow.tsx';
+import BorderRadius from '@/components/tools/BorderRadius.tsx';
+import Glassmorphism from '@/components/tools/Glassmorphism.tsx';
+import PositioningBuilder from '@/components/tools/PositioningBuilder.tsx';
+import FeatureBenefitMapper from '@/components/tools/FeatureBenefitMapper.tsx';
+import ContentBriefBuilder from '@/components/tools/ContentBriefBuilder.tsx';
+import CronBuilder from '@/components/tools/CronBuilder.tsx';
+import ReleaseNotesFormatter from '@/components/tools/ReleaseNotesFormatter.tsx';
+import MetaTagGenerator from '@/components/tools/MetaTagGenerator.tsx';
+import SchemaGenerator from '@/components/tools/SchemaGenerator.tsx';
+import EmailSignature from '@/components/tools/EmailSignature.tsx';
+import TextDiff from '@/components/tools/TextDiff.tsx';
+import ClipboardManager from '@/components/tools/ClipboardManager.tsx';
+import ColorPalette from '@/components/tools/ColorPalette.tsx';
+import Gradient from '@/components/tools/Gradient.tsx';
+import EasingEditor from '@/components/tools/EasingEditor.tsx';
+import FlexboxPlayground from '@/components/tools/FlexboxPlayground.tsx';
+import ComparisonTable from '@/components/tools/ComparisonTable.tsx';
+import AeoReadinessScorer from '@/components/tools/AeoReadinessScorer.tsx';
+import LinkInBio from '@/components/tools/LinkInBio.tsx';
+import Grid from '@/components/tools/Grid.tsx';
+import PassageAudit from '@/components/tools/PassageAudit.tsx';
+import SeoContentAnalyzer from '@/components/tools/SeoContentAnalyzer.tsx';
+import MarkdownEditor from '@/components/tools/MarkdownEditor.tsx';
+import Outside from '@/components/tools/Outside.tsx';
+import KeyframeAnimator from '@/components/tools/KeyframeAnimator.tsx';
+import QrCode from '@/components/tools/QrCode.tsx';
+import Favicon from '@/components/tools/Favicon.tsx';
+import ScrollAnimation from '@/components/tools/ScrollAnimation.tsx';
+import PdfMerge from '@/components/tools/PdfMerge.tsx';
+import PdfSplit from '@/components/tools/PdfSplit.tsx';
+import PdfCompress from '@/components/tools/PdfCompress.tsx';
+import ImageConverter from '@/components/tools/ImageConverter.tsx';
+import OgImage from '@/components/tools/OgImage.tsx';
+import InvoiceGenerator from '@/components/tools/InvoiceGenerator.tsx';
+import VideoConverter from '@/components/tools/VideoConverter.tsx';
+import ScreenshotBeautifier from '@/components/tools/ScreenshotBeautifier.tsx';
+import Flow from '@/components/tools/Flow.tsx';
+
+const BUILT_TOOLS = [
+  'case-converter', 'character-counter', 'json-formatter',
+  'base64', 'url-encoder', 'hash-generator', 'uuid-generator', 'timestamp',
+  'color-converter', 'contrast', 'lorem-ipsum', 'text-cleaner',
+  'year-progress', 'meeting-cost', 'caffeine', 'real-age',
+  'find-replace', 'regex-tester', 'jwt-decoder', 'word-frequency', 'readability-scorer',
+  'rice-calculator', 'ab-test-calculator', 'utm-builder', 'headline-analyzer', 'box-shadow',
+  'border-radius', 'glassmorphism', 'positioning-builder', 'feature-benefit-mapper', 'content-brief-builder',
+  'cron-builder', 'release-notes-formatter', 'meta-tag-generator', 'schema-generator', 'email-signature',
+  'text-diff', 'clipboard-manager', 'palette', 'gradient',
+  'easing-editor', 'flexbox', 'comparison-table', 'aeo-readiness-scorer', 'link-in-bio',
+  'grid', 'passage-audit', 'seo-content-analyzer',
+  'markdown-editor', 'outside', 'keyframe-animator',
+  'qr-code', 'favicon', 'scroll-animation',
+  'pdf-merge', 'pdf-split', 'pdf-compress', 'image-converter', 'og-image',
+  'invoice-generator', 'video-converter', 'screenshot-beautifier', 'flow',
+  'svg-generator',
+];
+
+// Map collection ID → display label for card tags
+const collLabel = (id: string) => COLLECTIONS.find((c) => c.id === id)?.label ?? id;
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { slug: t.slug } }));
+}
+const { slug } = Astro.params;
+const tool = toolBySlug(slug!)!;
+const hasIsland = BUILT_TOOLS.includes(slug!);
+const related = relatedTools(slug!, 3);
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Open', href: withBase('') },
+  { label: 'Tools', href: withBase('tools/') },
+  { label: tool.name, current: true },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/open/og-default.png', Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+  name: tool.name, description: tool.blurb,
+  applicationCategory: 'WebApplication', operatingSystem: 'Any',
+  url: canonical, keywords: tool.keywords.join(', '),
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Kami Creative Studio', url: 'https://kamicrafts.com/' },
+  author: { '@type': 'Person', name: 'Kesava Mandiga' },
+  dateModified: '2026-05-27',
+  dateCreated: '2026-05-01',
+  inLanguage: 'en',
+};
+const GENERIC_STEPS = [
+  'Use the controls above to set your inputs.',
+  'The result updates as you type or interact.',
+  'Copy or download when ready.',
+];
+const splash = {
+  title: tool.title,
+  intro: tool.blurb,
+  steps: tool.steps ?? GENERIC_STEPS,
+  shortcuts: slug === 'svg-generator' ? [
+    { keys: 'Space', desc: 'Randomize all layers (honors locks)' },
+    { keys: '⌘K', desc: 'Open command palette' },
+    { keys: '1 – 6', desc: 'Switch export format' },
+    { keys: 'A', desc: 'Toggle animation' },
+    { keys: 'W', desc: 'Toggle WCAG sample text' },
+    { keys: '?', desc: 'Show all keyboard shortcuts' },
+  ] : [
+    { keys: '⌘Enter · Ctrl Enter', desc: 'Copy result' },
+    { keys: 'Esc', desc: 'Clear or close' },
+  ],
+};
+---
+<BaseLayout title={`${tool.name} — kamicrafts / open`} description={tool.blurb} crumbs={crumbs} splash={splash} splashKey={`tool-${slug}`}>
+  <Fragment slot="head">
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+  <div class="kami-shell">
+    <div class="kami-titlebar">
+      <h1 class="kami-glow">{tool.title}</h1>
+      <span class="kami-sub">{tool.blurb}</span>
+    </div>
+
+    {slug === 'svg-generator' ? (
+      <>
+        <iframe class="kami-toy-frame" src={withBase('embed/tools/svg-generator/')} title="SVG generator — interactive" loading="eager" allow="clipboard-write" />
+        <div class="kami-toy-actions">
+          <a class="kami-btn is-primary" href={withBase('embed/tools/svg-generator/')} target="_blank" rel="noopener">Open in new tab &rarr;</a>
+        </div>
+      </>
+    ) : (
+    <div class="kami-tool-main">
+      {hasIsland ? (
+          <>
+            {slug === 'case-converter' && <CaseConverter client:load />}
+            {slug === 'character-counter' && <CharacterCounter client:load />}
+            {slug === 'json-formatter' && <JsonFormatter client:load />}
+            {slug === 'base64' && <Base64 client:load />}
+            {slug === 'url-encoder' && <UrlEncoder client:load />}
+            {slug === 'hash-generator' && <HashGenerator client:load />}
+            {slug === 'uuid-generator' && <UuidGenerator client:load />}
+            {slug === 'timestamp' && <Timestamp client:load />}
+            {slug === 'color-converter' && <ColorConverter client:load />}
+            {slug === 'contrast' && <Contrast client:load />}
+            {slug === 'lorem-ipsum' && <LoremIpsum client:load />}
+            {slug === 'text-cleaner' && <TextCleaner client:load />}
+            {slug === 'year-progress' && <YearProgress client:load />}
+            {slug === 'meeting-cost' && <MeetingCost client:load />}
+            {slug === 'caffeine' && <Caffeine client:load />}
+            {slug === 'real-age' && <RealAge client:load />}
+            {slug === 'find-replace' && <FindReplace client:load />}
+            {slug === 'regex-tester' && <RegexTester client:load />}
+            {slug === 'jwt-decoder' && <JwtDecoder client:load />}
+            {slug === 'word-frequency' && <WordFrequency client:load />}
+            {slug === 'readability-scorer' && <ReadabilityScorer client:load />}
+            {slug === 'rice-calculator' && <RiceCalculator client:load />}
+            {slug === 'ab-test-calculator' && <AbTestCalculator client:load />}
+            {slug === 'utm-builder' && <UtmBuilder client:load />}
+            {slug === 'headline-analyzer' && <HeadlineAnalyzer client:load />}
+            {slug === 'box-shadow' && <BoxShadow client:load />}
+            {slug === 'border-radius' && <BorderRadius client:load />}
+            {slug === 'glassmorphism' && <Glassmorphism client:load />}
+            {slug === 'positioning-builder' && <PositioningBuilder client:load />}
+            {slug === 'feature-benefit-mapper' && <FeatureBenefitMapper client:load />}
+            {slug === 'content-brief-builder' && <ContentBriefBuilder client:load />}
+            {slug === 'cron-builder' && <CronBuilder client:load />}
+            {slug === 'release-notes-formatter' && <ReleaseNotesFormatter client:load />}
+            {slug === 'meta-tag-generator' && <MetaTagGenerator client:load />}
+            {slug === 'schema-generator' && <SchemaGenerator client:load />}
+            {slug === 'email-signature' && <EmailSignature client:load />}
+            {slug === 'text-diff' && <TextDiff client:load />}
+            {slug === 'clipboard-manager' && <ClipboardManager client:load />}
+            {slug === 'palette' && <ColorPalette client:load />}
+            {slug === 'gradient' && <Gradient client:load />}
+            {slug === 'easing-editor' && <EasingEditor client:load />}
+            {slug === 'flexbox' && <FlexboxPlayground client:load />}
+            {slug === 'comparison-table' && <ComparisonTable client:load />}
+            {slug === 'aeo-readiness-scorer' && <AeoReadinessScorer client:load />}
+            {slug === 'link-in-bio' && <LinkInBio client:load />}
+            {slug === 'grid' && <Grid client:load />}
+            {slug === 'passage-audit' && <PassageAudit client:load />}
+            {slug === 'seo-content-analyzer' && <SeoContentAnalyzer client:load />}
+            {slug === 'markdown-editor' && <MarkdownEditor client:load />}
+            {slug === 'outside' && <Outside client:load />}
+            {slug === 'keyframe-animator' && <KeyframeAnimator client:load />}
+            {slug === 'qr-code' && <QrCode client:load />}
+            {slug === 'favicon' && <Favicon client:load />}
+            {slug === 'scroll-animation' && <ScrollAnimation client:load />}
+            {slug === 'pdf-merge' && <PdfMerge client:load />}
+            {slug === 'pdf-split' && <PdfSplit client:load />}
+            {slug === 'pdf-compress' && <PdfCompress client:load />}
+            {slug === 'image-converter' && <ImageConverter client:load />}
+            {slug === 'og-image' && <OgImage client:load />}
+            {slug === 'invoice-generator' && <InvoiceGenerator client:load />}
+            {slug === 'video-converter' && <VideoConverter client:load />}
+            {slug === 'screenshot-beautifier' && <ScreenshotBeautifier client:load />}
+            {slug === 'flow' && <Flow client:load />}
+          </>
+        ) : (
+          <>
+            <span class="kami-label">coming in this build</span>
+            <p class="kami-note">The interactive {tool.name.toLowerCase()} is being ported into the new engine. Everything around it — theme, layout, navigation — is live now.</p>
+          </>
+      )}
+    </div>
+    )}
+
+    <section class="kami-about">
+          <h2 class="kami-glow">About this tool</h2>
+          <h3>How to use it</h3>
+          <ol>
+            {(tool.steps ?? GENERIC_STEPS).map((s) => <li>{s}</li>)}
+          </ol>
+          <h3>Why it lives here</h3>
+          <p>Everything runs in your browser. No account, no ads, no tracking, and no upload.</p>
+          <h3>Tagged with</h3>
+          <div class="kami-meta">
+            {tool.keywords.map((k) => <span class="kami-meta-tag">{k}</span>)}
+            {tool.collections.map((c) => <a class="kami-meta-tag" href={`${withBase('tools/')}?cat=${c}`}>{c}</a>)}
+          </div>
+        </section>
+
+    {related.length > 0 && (
+      <section class="kami-section">
+        <h2 class="kami-label">related tools</h2>
+        <div class="kami-grid">
+          {related.map((r) => (
+            <a class="kami-card" href={withBase(`tools/${r.slug}`)}>
+              <span class="kami-card-title">{r.name}</span>
+              <span class="kami-card-desc">{r.blurb}</span>
+              <span class="kami-card-tag">{collLabel(r.collections[0])}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+</BaseLayout>

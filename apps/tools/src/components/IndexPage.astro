@@ -1,0 +1,103 @@
+---
+// Single-select category pills + counts (e.g. "writers (12)"), live search,
+// result grid. Used by tools index and toys index.
+export interface IndexItem {
+  title: string; blurb: string; href: string;
+  tag: string; tags: string[]; text: string;
+}
+interface Cat { id: string; label: string; count: number }
+interface Props {
+  heading: string;
+  sub: string;
+  items: IndexItem[];
+  categories: Cat[];     // counts pre-computed by the calling page
+  searchPlaceholder?: string;
+}
+const { heading, sub, items, categories, searchPlaceholder = 'search' } = Astro.props as Props;
+const totalCount = items.length;
+---
+<div class="kami-shell">
+  <div class="kami-titlebar">
+    <h1 class="kami-glow">{heading}</h1>
+    <span class="kami-sub">{sub}</span>
+  </div>
+
+  <div class="kami-search">
+    <span class="kami-mag" aria-hidden="true">&#9906;</span>
+    <input type="search" id="kami-q" placeholder={searchPlaceholder} aria-label="Search" autocomplete="off" />
+    <span class="kami-kbd">/</span>
+  </div>
+
+  <div class="kami-pills" id="kami-filters" role="radiogroup" aria-label="Filter by category">
+    <button class="kami-pill" role="radio" data-cat="all" aria-checked="true">all <span class="kami-pill-count">{totalCount}</span></button>
+    {categories.map((c) => (
+      <button class="kami-pill" role="radio" data-cat={c.id} aria-checked="false">{c.label} <span class="kami-pill-count">{c.count}</span></button>
+    ))}
+  </div>
+
+  <p class="kami-count" id="kami-count" aria-live="polite"></p>
+
+  <div class="kami-grid" id="kami-grid">
+    {items.map((it) => (
+      <a class="kami-card" href={it.href} data-tags={it.tags.join(' ')} data-text={it.text}>
+        <span class="kami-card-title">{it.title}</span>
+        <span class="kami-card-desc">{it.blurb}</span>
+        <span class="kami-card-tag">{it.tag}</span>
+      </a>
+    ))}
+  </div>
+
+  <p class="kami-empty" id="kami-empty" hidden>No matches — try a different search.</p>
+</div>
+
+<script>
+  const q = document.getElementById('kami-q') as HTMLInputElement | null;
+  const grid = document.getElementById('kami-grid');
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.kami-card') ?? []);
+  const filters = document.getElementById('kami-filters');
+  const countEl = document.getElementById('kami-count');
+  const emptyEl = document.getElementById('kami-empty');
+  let active = 'all';
+  let query = '';
+
+  function apply() {
+    let shown = 0;
+    for (const card of cards) {
+      const tags = (card.getAttribute('data-tags') || '').split(' ');
+      const text = card.getAttribute('data-text') || '';
+      const okCat = active === 'all' || tags.includes(active);
+      const okQ = !query || text.includes(query);
+      const show = okCat && okQ;
+      card.toggleAttribute('hidden', !show);
+      if (show) shown++;
+    }
+    if (countEl) countEl.textContent = `${shown} ${shown === 1 ? 'result' : 'results'}`;
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  q?.addEventListener('input', () => { query = (q.value || '').toLowerCase().trim(); apply(); });
+  filters?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.kami-pill');
+    if (!b) return;
+    const cat = b.getAttribute('data-cat') || 'all';
+    active = cat;
+    filters.querySelectorAll('.kami-pill').forEach((p) => p.setAttribute('aria-checked', p === b ? 'true' : 'false'));
+    apply();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/^(input|textarea|select)$/i.test(document.activeElement?.tagName || '')) {
+      e.preventDefault(); q?.focus();
+    }
+  });
+
+  // honor ?cat=<id> deeplink from the hub
+  const hashCat = new URLSearchParams(location.search).get('cat');
+  if (hashCat) {
+    const target = filters?.querySelector<HTMLElement>(`.kami-pill[data-cat="${hashCat}"]`);
+    if (target) {
+      active = hashCat;
+      filters?.querySelectorAll('.kami-pill').forEach((p) => p.setAttribute('aria-checked', p === target ? 'true' : 'false'));
+    }
+  }
+  apply();
+</script>

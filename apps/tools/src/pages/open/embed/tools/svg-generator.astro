@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../../../components/BaseLayout.astro';
+import SvgGenerator from '../../../../components/tools/SvgGenerator.tsx';
+import { withBase } from '../../../../lib/url';
+
+const title = 'SVG generator — kamicrafts / open';
+const description = 'Composite-canvas SVG tool. 15 generators, 6 export formats, animation, palette intelligence, WCAG meter.';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Open', href: withBase('') },
+  { label: 'Tools', href: withBase('tools/') },
+  { label: 'SVG generator', current: true },
+];
+---
+<BaseLayout title={title} description={description} crumbs={crumbs} mainClass="sg-embed-main">
+  <div class="sg-embed-host">
+    <SvgGenerator client:load />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* Make the embed page's main fill the viewport under the header.
+     When iframed (in the listing page), hide chrome so the inner widget
+     is a pure preview. */
+  /* Header on the embed page should fill the viewport, matching the full-bleed tool below. */
+  body[data-embed="svg-generator"] .kami-header > .kami-shell.kami-header-inner {
+    max-width: 100% !important;
+    padding-inline: clamp(.75rem, 1.6vw, 1.5rem) !important;
+  }
+
+  body.is-iframed > .kami-header,
+  body.is-iframed > .kami-footer,
+  body.is-iframed .kami-header,
+  body.is-iframed .kami-footer { display: none !important; }
+  body.is-iframed .kami-main.sg-embed-main { padding-top: .4rem !important; padding-bottom: .4rem !important; }
+  body.is-iframed .sg-embed-host { padding: 0; height: 100vh; }
+
+  .kami-main.sg-embed-main {
+    padding-top: calc(var(--kami-header-h) + .6rem);
+    padding-bottom: .6rem;
+    padding-inline: clamp(.5rem, 1.5vw, 1.1rem);
+    min-height: 100dvh;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .sg-embed-host {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .sg-embed-host > .sg-root {
+    flex: 1;
+    min-height: 0;
+  }
+  .sg-embed-host .sg-grid {
+    min-height: 0;
+    height: 100%;
+    flex: 1;
+  }
+  .sg-embed-host .sg-canvas-inner { max-height: none; }
+</style>
+
+<script is:inline>
+  // Mark embed page so header CSS can override the standard 1120px kami-shell width.
+  document.body.setAttribute('data-embed', 'svg-generator');
+  // Mark body as iframed when embedded — hides duplicated chrome inside the iframe preview on the tool listing page.
+  try {
+    if (window.self !== window.top) {
+      document.body.classList.add('is-iframed');
+    }
+  } catch (e) {
+    document.body.classList.add('is-iframed');
+  }
+</script>

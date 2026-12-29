@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/components/BaseLayout.astro';
+import { withBase } from '@/lib/url';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Open', href: withBase('') },
+  { label: '404', current: true },
+];
+---
+<BaseLayout title="Not found — kamicrafts / open" description="That page isn't here." crumbs={crumbs}>
+  <div class="kami-shell">
+    <div class="kami-titlebar">
+      <h1 class="kami-glow">404</h1>
+      <span class="kami-sub">That page isn't here.</span>
+    </div>
+    <div class="kami-panel">
+      <p class="kami-note">Head back to the <a href={withBase('')}>playground</a>, or jump to <a href={withBase('tools')}>tools</a> or <a href={withBase('toys')}>toys</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
