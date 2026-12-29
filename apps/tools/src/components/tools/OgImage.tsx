@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function OgImage() {
   const [title, setTitle] = useState('Format messy JSON in one paste');
-  const [subtitle, setSubtitle] = useState('kamicrafts / open — no login, no ads');
+  const [subtitle, setSubtitle] = useState('little tools — no login, no ads');
   const [bg, setBg] = useState('#0a0f0d');
   const [fg, setFg] = useState('#5df2a6');
   const [accent, setAccent] = useState('#5df2a6');
@@ -18,7 +18,7 @@ export default function OgImage() {
     ctx.fillStyle = accent; ctx.fillRect(72, h - 88, 56, 6);
     // brand mark
     ctx.fillStyle = accent; ctx.font = '700 28px "SF Mono", Menlo, monospace'; ctx.textBaseline = 'top';
-    ctx.fillText('> kamicrafts / open', 72, 72);
+    ctx.fillText('> little tools', 72, 72);
     // title
     ctx.fillStyle = fg; ctx.font = '700 78px "SF Mono", Menlo, monospace'; ctx.textBaseline = 'top';
     wrap(ctx, title, 72, 200, w - 144, 92);

@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ params, site }) => {
   const slug = params.slug!;
   const t = toolBySlug(slug);
   if (!t) return new Response('Not found', { status: 404 });
-  const base = site?.origin || 'https://kamicrafts.com';
+  const base = site?.origin || 'https://tools.iamkesava.com';
   const canonical = `${base}/open/tools/${t.slug}/`;
   const related = relatedTools(t.slug, 5);
   const md = `# ${t.title}
@@ -33,7 +33,7 @@ ${t.blurb}
 
 ## Why it lives here
 
-Everything runs in your browser. No account, no ads, no tracking, no upload. Made by Kami Creative Studio (https://kamicrafts.com/).
+Everything runs in your browser. No account, no ads, no tracking, no upload. Made by casewah (https://casewah.com/).
 
 ## Related
 

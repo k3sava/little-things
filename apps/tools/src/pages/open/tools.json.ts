@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { TOOLS } from '@/lib/catalog/tools';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.origin || 'https://kamicrafts.com') + '/open';
+  const base = (site?.origin || 'https://tools.iamkesava.com') + '/open';
   const GENERIC_STEPS = [
     'Use the controls above to set your inputs.',
     'The result updates as you type or interact.',

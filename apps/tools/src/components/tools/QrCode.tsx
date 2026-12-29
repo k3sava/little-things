@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 
 export default function QrCode() {
-  const [text, setText] = useState('https://kamicrafts.com/open');
+  const [text, setText] = useState('https://tools.iamkesava.com/open');
   const [size, setSize] = useState(320);
   const [fg, setFg] = useState('#0a0f0d');
   const [bg, setBg] = useState('#5df2a6');

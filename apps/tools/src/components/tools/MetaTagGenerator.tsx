@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
 export default function MetaTagGenerator() {
-  const [title, setTitle] = useState('Format messy JSON in one paste — kamicrafts / open');
+  const [title, setTitle] = useState('Format messy JSON in one paste — little tools');
   const [description, setDescription] = useState('Format, validate, and convert JSON in one paste. No login, no ads, and no tracking.');
-  const [url, setUrl] = useState('https://kamicrafts.com/open/tools/json-formatter/');
-  const [image, setImage] = useState('https://kamicrafts.com/og/json-formatter.png');
+  const [url, setUrl] = useState('https://tools.iamkesava.com/open/tools/json-formatter/');
+  const [image, setImage] = useState('https://tools.iamkesava.com/open/og-default.png');
   const [author, setAuthor] = useState('Kesava Mandiga');
   const [copied, setCopied] = useState(false);
 

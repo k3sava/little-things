@@ -249,9 +249,9 @@
 .kami-btn.is-small { padding: .4rem .9rem; font-size: .85rem; }
 
 /* ── Tool controls: stacked groups with labels ──────────────── */
-.kami-controls { display: grid; gap: 1rem; margin-top: 1rem; }
-@media (min-width: 720px) { .kami-controls { grid-template-columns: repeat(2, 1fr); } }
-.kami-cgroup { display: flex; flex-direction: column; gap: .45rem; }
+.kami-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+@media (min-width: 720px) { .kami-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kami-cgroup { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
 .kami-cgroup > .kami-label { display: block; }
 .kami-cgroup .kami-pills,
 .kami-cgroup .kami-row { gap: .35rem; }
@@ -356,3 +356,14 @@
 .kami-shortcut .keys { display: inline-flex; gap: .25rem; align-items: center; color: var(--kami-ink); }
 .kami-shortcut kbd { font-family: var(--kami-font-mono); font-size: .78rem; padding: .12rem .45rem; border: 1px solid var(--kami-border);
   border-radius: var(--kami-radius); background: var(--kami-surface-2); color: var(--kami-ink); white-space: nowrap; }
+
+/* Data-entry tables become one labelled card per row on phones */
+@media (max-width: 720px) {
+  .kami-stack, .kami-stack tbody, .kami-stack tr, .kami-stack td { display: block; width: 100%; box-sizing: border-box; }
+  .kami-stack thead { display: none; }
+  .kami-stack tr { padding: .6rem 0; border-bottom: 1px solid var(--kami-border); }
+  .kami-stack td { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 0 !important; text-align: right; }
+  .kami-stack td[data-label]::before { content: attr(data-label); flex: 0 0 7.5rem; text-align: left; font-size: .8rem; color: var(--kami-ink-dim); }
+  .kami-stack td .kami-input { flex: 1 1 auto; width: auto !important; min-width: 0; }
+  .kami-stack td:last-child { justify-content: flex-end; }
+}

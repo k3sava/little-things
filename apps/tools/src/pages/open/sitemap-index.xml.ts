@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { TOOLS } from '@/lib/catalog/tools';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site?.origin || 'https://kamicrafts.com';
+  const base = site?.origin || 'https://tools.iamkesava.com';
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     `${base}/open/`,

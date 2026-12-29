@@ -23,8 +23,8 @@ const TKEY = 'kami.theme';
 const MKEY = 'kami.mode';
 
 function writeCookie(k: string, v: string) {
-  const onProd = typeof location !== 'undefined' && location.hostname.endsWith('kamicrafts.com');
-  const d = onProd ? '; domain=.kamicrafts.com' : '';
+  const onProd = typeof location !== 'undefined' && location.hostname.endsWith('iamkesava.com');
+  const d = onProd ? '; domain=.iamkesava.com' : '';
   try { document.cookie = `${k}=${v}; path=/${d}; max-age=31536000; SameSite=Lax`; } catch { /* noop */ }
 }
 

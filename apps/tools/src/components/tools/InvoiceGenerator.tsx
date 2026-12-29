@@ -4,7 +4,7 @@ import { jsPDF } from 'jspdf';
 type Line = { desc: string; qty: number; rate: number };
 
 export default function InvoiceGenerator() {
-  const [from, setFrom] = useState('Kesava Mandiga\nkamicrafts studio\nhello@kamicrafts.com');
+  const [from, setFrom] = useState('Your name\nYour studio\nhello@example.com');
   const [to, setTo] = useState('Client Name\nCompany\nbilling@company.com');
   const [invoice, setInvoice] = useState('INV-001');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -72,7 +72,7 @@ export default function InvoiceGenerator() {
         <span className="kami-label">currency</span>
         <input className="kami-input" value={currency} onChange={(e) => setCurrency(e.target.value)} style={{ width: '5rem' }} maxLength={3} />
       </div>
-      <table className="kami-section" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.9rem' }}>
+      <table className="kami-section kami-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.9rem' }}>
         <thead><tr>
           <th style={{ textAlign: 'left', padding: '.35rem .5rem', borderBottom: '1px solid var(--kami-border)', color: 'var(--kami-ink-dim)' }}>Description</th>
           <th style={{ textAlign: 'right', padding: '.35rem .5rem', borderBottom: '1px solid var(--kami-border)', color: 'var(--kami-ink-dim)' }}>Qty</th>
@@ -83,10 +83,10 @@ export default function InvoiceGenerator() {
         <tbody>
           {lines.map((l, i) => (
             <tr key={i}>
-              <td><input className="kami-input" value={l.desc} onChange={(e) => up(i, 'desc', e.target.value)} style={{ width: '100%' }} /></td>
-              <td><input className="kami-input" type="number" value={l.qty} onChange={(e) => up(i, 'qty', e.target.value)} style={{ width: '4rem', textAlign: 'right' }} /></td>
-              <td><input className="kami-input" type="number" step="0.01" value={l.rate} onChange={(e) => up(i, 'rate', e.target.value)} style={{ width: '6rem', textAlign: 'right' }} /></td>
-              <td style={{ textAlign: 'right', padding: '0 .5rem', color: 'var(--kami-ink)' }}>{fmt(l.qty * l.rate)}</td>
+              <td data-label="Description"><input aria-label="Description" className="kami-input" value={l.desc} onChange={(e) => up(i, 'desc', e.target.value)} style={{ width: '100%' }} /></td>
+              <td data-label="Qty"><input aria-label="Qty" className="kami-input" type="number" value={l.qty} onChange={(e) => up(i, 'qty', e.target.value)} style={{ width: '4rem', textAlign: 'right' }} /></td>
+              <td data-label="Rate"><input aria-label="Rate" className="kami-input" type="number" step="0.01" value={l.rate} onChange={(e) => up(i, 'rate', e.target.value)} style={{ width: '6rem', textAlign: 'right' }} /></td>
+              <td data-label="Amount" style={{ textAlign: 'right', padding: '0 .5rem', color: 'var(--kami-ink)' }}>{fmt(l.qty * l.rate)}</td>
               <td><button className="kami-btn is-small" onClick={() => rm(i)}>&times;</button></td>
             </tr>
           ))}

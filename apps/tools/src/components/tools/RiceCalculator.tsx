@@ -16,7 +16,7 @@ export default function RiceCalculator() {
   function rm(idx: number) { setRows(rows.filter((_, i) => i !== idx)); }
   return (
     <>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.9rem' }}>
+      <table className="kami-stack" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.9rem' }}>
         <thead>
           <tr>
             {['Initiative', 'Reach', 'Impact (1-3)', 'Confidence %', 'Effort', 'Score', ''].map((h) => (
@@ -27,12 +27,12 @@ export default function RiceCalculator() {
         <tbody>
           {ranked.map(({ row, idx, score: s }) => (
             <tr key={idx}>
-              <td style={{ padding: '.35rem .5rem' }}><input className="kami-input" value={row.name} onChange={(e) => update(idx, 'name', e.target.value)} style={{ width: '100%' }} /></td>
-              <td style={{ padding: '.35rem .5rem' }}><input className="kami-input" type="number" min={0} value={row.r} onChange={(e) => update(idx, 'r', Number(e.target.value) || 0)} style={{ width: '6rem' }} /></td>
-              <td style={{ padding: '.35rem .5rem' }}><input className="kami-input" type="number" min={0} max={3} step={0.5} value={row.i} onChange={(e) => update(idx, 'i', Number(e.target.value) || 0)} style={{ width: '5rem' }} /></td>
-              <td style={{ padding: '.35rem .5rem' }}><input className="kami-input" type="number" min={0} max={100} value={row.c} onChange={(e) => update(idx, 'c', Number(e.target.value) || 0)} style={{ width: '5rem' }} /></td>
-              <td style={{ padding: '.35rem .5rem' }}><input className="kami-input" type="number" min={0.1} step={0.5} value={row.e} onChange={(e) => update(idx, 'e', Number(e.target.value) || 0.1)} style={{ width: '5rem' }} /></td>
-              <td style={{ padding: '.35rem .5rem', color: 'var(--kami-accent)', fontWeight: 600 }}>{s}</td>
+              <td data-label="Initiative" style={{ padding: '.35rem .5rem' }}><input aria-label="Initiative" className="kami-input" value={row.name} onChange={(e) => update(idx, 'name', e.target.value)} style={{ width: '100%' }} /></td>
+              <td data-label="Reach" style={{ padding: '.35rem .5rem' }}><input aria-label="Reach" className="kami-input" type="number" min={0} value={row.r} onChange={(e) => update(idx, 'r', Number(e.target.value) || 0)} style={{ width: '6rem' }} /></td>
+              <td data-label="Impact (1-3)" style={{ padding: '.35rem .5rem' }}><input aria-label="Impact (1-3)" className="kami-input" type="number" min={0} max={3} step={0.5} value={row.i} onChange={(e) => update(idx, 'i', Number(e.target.value) || 0)} style={{ width: '5rem' }} /></td>
+              <td data-label="Confidence %" style={{ padding: '.35rem .5rem' }}><input aria-label="Confidence %" className="kami-input" type="number" min={0} max={100} value={row.c} onChange={(e) => update(idx, 'c', Number(e.target.value) || 0)} style={{ width: '5rem' }} /></td>
+              <td data-label="Effort" style={{ padding: '.35rem .5rem' }}><input aria-label="Effort" className="kami-input" type="number" min={0.1} step={0.5} value={row.e} onChange={(e) => update(idx, 'e', Number(e.target.value) || 0.1)} style={{ width: '5rem' }} /></td>
+              <td data-label="Score" style={{ padding: '.35rem .5rem', color: 'var(--kami-accent)', fontWeight: 600 }}>{s}</td>
               <td><button className="kami-btn is-small" onClick={() => rm(idx)}>&times;</button></td>
             </tr>
           ))}

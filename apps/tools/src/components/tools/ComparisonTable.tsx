@@ -3,7 +3,7 @@ import { useState } from 'react';
 type Row = { feature: string; values: string[] };
 
 export default function ComparisonTable() {
-  const [products, setProducts] = useState<string[]>(['kamicrafts / open', 'A typical SaaS tool', 'A ChatGPT plugin']);
+  const [products, setProducts] = useState<string[]>(['little tools', 'A typical SaaS tool', 'A ChatGPT plugin']);
   const [rows, setRows] = useState<Row[]>([
     { feature: 'Account required', values: ['No', 'Yes', 'Yes'] },
     { feature: 'Ads', values: ['No', 'Sometimes', 'No'] },

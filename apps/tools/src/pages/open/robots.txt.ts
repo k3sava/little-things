@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 export const GET: APIRoute = ({ site }) => {
-  const origin = site?.origin || 'https://kamicrafts.com';
+  const origin = site?.origin || 'https://tools.iamkesava.com';
   const body = `User-agent: *
 Allow: /
 

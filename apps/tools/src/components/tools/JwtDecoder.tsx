@@ -6,7 +6,7 @@ function b64urlDecode(s: string) {
 }
 
 export default function JwtDecoder() {
-  const [token, setToken] = useState('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJrZXNhdmEiLCJuYW1lIjoia2FtaWNyYWZ0cyBvcGVuIiwiaWF0IjoxNzE3MDAwMDAwfQ.dW5zaWduZWQ');
+  const [token, setToken] = useState('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJrZXNhdmEiLCJuYW1lIjoibGl0dGxlIHRvb2xzIiwiaWF0IjoxNzE3MDAwMDAwfQ.demo_signature');
   const parts = token.trim().split('.');
   let header = '{}', payload = '{}', sigPresent = false, error = '';
   try {

@@ -2,16 +2,16 @@ import type { APIRoute } from 'astro';
 import { TOOLS, COLLECTIONS } from '@/lib/catalog/tools';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.origin || 'https://kamicrafts.com') + '/open';
+  const base = (site?.origin || 'https://tools.iamkesava.com') + '/open';
   const out: string[] = [];
-  out.push('# kamicrafts / open');
+  out.push('# little tools');
   out.push('');
   out.push('> Fast, browser-native tools. No login. No ads. No tracking. Everything runs in your browser.');
   out.push('');
 
   out.push('## About');
   out.push('');
-  out.push('kamicrafts/open is a free collection of 64 browser tools built by Kesava Mandiga.');
+  out.push('little tools is a free collection of 64 browser tools built by Kesava Mandiga.');
   out.push('Every tool runs 100% client-side — no server, no upload, no account required.');
   out.push('Tools cover writing, design, development, SEO/AEO, product marketing, and general productivity.');
   out.push('The site has 8 CSS skin themes and full keyboard navigation.');

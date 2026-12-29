@@ -109,7 +109,7 @@ const jsonld = {
   applicationCategory: 'WebApplication', operatingSystem: 'Any',
   url: canonical, keywords: tool.keywords.join(', '),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  publisher: { '@type': 'Organization', name: 'Kami Creative Studio', url: 'https://kamicrafts.com/' },
+  publisher: { '@type': 'Organization', name: 'casewah studios', url: 'https://casewah.com/' },
   author: { '@type': 'Person', name: 'Kesava Mandiga' },
   dateModified: '2026-05-27',
   dateCreated: '2026-05-01',
@@ -137,7 +137,7 @@ const splash = {
   ],
 };
 ---
-<BaseLayout title={`${tool.name} — kamicrafts / open`} description={tool.blurb} crumbs={crumbs} splash={splash} splashKey={`tool-${slug}`}>
+<BaseLayout title={`${tool.name} — little tools`} description={tool.blurb} crumbs={crumbs} splash={splash} splashKey={`tool-${slug}`}>
   <Fragment slot="head">
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:image" content={ogImage} />

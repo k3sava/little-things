@@ -56,7 +56,7 @@ export default function ColorPalette() {
           <button key={k} className="kami-pill" aria-pressed={kind === k} onClick={() => setKind(k)}>{k}</button>
         ))}
       </div>
-      <div className="kami-section" style={{ display: 'grid', gridTemplateColumns: `repeat(${cols.length}, 1fr)`, gap: '.5rem' }}>
+      <div className="kami-section" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr))', gap: '.5rem' }}>
         {cols.map((c) => (
           <button key={c} onClick={() => copy(c, c)} style={{ background: c, border: '1px solid var(--kami-border)', borderRadius: 'var(--kami-radius)', padding: '3rem .6rem .6rem', textAlign: 'left', cursor: 'pointer', color: '#fff', mixBlendMode: 'normal' }}>
             <span style={{ background: 'rgba(0,0,0,.4)', padding: '.1rem .35rem', borderRadius: '4px', fontFamily: 'var(--kami-font-mono)', fontSize: '.78rem' }}>{copied === c ? 'copied' : c}</span>

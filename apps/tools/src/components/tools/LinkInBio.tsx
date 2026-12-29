@@ -3,11 +3,11 @@ import { useState } from 'react';
 type Link = { id: string; label: string; href: string };
 
 export default function LinkInBio() {
-  const [name, setName] = useState('@kamicrafts');
+  const [name, setName] = useState('@casewah');
   const [tagline, setTagline] = useState('fast, browser-native tools — no login, no ads');
   const [links, setLinks] = useState<Link[]>([
-    { id: '1', label: 'Open Playground', href: 'https://kamicrafts.com/open' },
-    { id: '2', label: 'Studio', href: 'https://kamicrafts.com' },
+    { id: '1', label: 'Open Playground', href: 'https://tools.iamkesava.com/open' },
+    { id: '2', label: 'Studio', href: 'https://casewah.com' },
     { id: '3', label: 'Made by Kesava', href: 'https://iamkesava.com' },
   ]);
   const [accent, setAccent] = useState('#5df2a6');
