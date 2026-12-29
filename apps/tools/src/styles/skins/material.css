@@ -1,0 +1,308 @@
+/* ============================================================
+   SKIN: material — "Paper Layered Elevation"
+   Material Design 3. Opaque solid surfaces with a strong drop-
+   shadow elevation ladder. NO blur, NO transparency anywhere.
+   Tonal lavender/violet palette. Every card carries a coloured
+   accent ribbon on the top edge so the cards read as stacked
+   coloured paper rather than glass.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600;8..144,700&display=swap');
+
+html[data-theme="material"] {
+  --kami-bg: #14111c;
+  --kami-surface:   #221a30;   /* elevation 1 */
+  --kami-surface-2: #1c1426;   /* elevation 0 */
+  --kami-surface-3: #2e2342;   /* elevation 3 */
+  --kami-surface-4: #3a2c56;   /* elevation 5 */
+  --kami-ink: #ece6f7; --kami-ink-dim: #c5b9d4; --kami-ink-faint: #7a6f8a;
+  --kami-border: transparent; --kami-border-strong: #5c4c70;
+  --kami-accent: #cfbcff; --kami-accent-ink: #2a164d; --kami-accent-soft: rgba(207,188,255,.20);
+  --kami-glow: none; --kami-glow-strong: none;
+  /* MD3 elevation ladder — strong, layered drop shadows. */
+  --kami-elev-1: 0 1px 2px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.40);
+  --kami-elev-2: 0 1px 2px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.42);
+  --kami-elev-3: 0 1px 3px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.42);
+  --kami-elev-4: 0 2px 4px rgba(0,0,0,.55), 0 8px 20px rgba(0,0,0,.42);
+  --kami-elev-5: 0 4px 6px rgba(0,0,0,.55), 0 14px 32px rgba(0,0,0,.45);
+  --kami-shadow: var(--kami-elev-1);
+  --kami-radius: 12px; --kami-radius-lg: 24px; --kami-radius-pill: 999px;
+  --kami-font-ui: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+  --kami-font-body: var(--kami-font-ui);
+  --kami-heading-case: none; --kami-heading-weight: 500; --kami-tracking: 0; --kami-leading: 1.55;
+  --kami-motion-fast: 180ms; --kami-motion-base: 260ms; --kami-motion-slow: 400ms;
+  --kami-ease: cubic-bezier(.2, 0, 0, 1);
+  color-scheme: dark;
+}
+html[data-theme="material"][data-mode="light"] {
+  --kami-bg: #fef8ff;
+  --kami-surface:   #ffffff;
+  --kami-surface-2: #f7f2fa;
+  --kami-surface-3: #ede0ff;
+  --kami-surface-4: #dccaff;
+  --kami-ink: #1c1b1f; --kami-ink-dim: #49454f; --kami-ink-faint: #79747e;
+  --kami-border: transparent; --kami-border-strong: #938f99;
+  --kami-accent: #6750a4; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(103,80,164,.10);
+  --kami-elev-1: 0 1px 2px rgba(60,40,120,.10), 0 1px 3px rgba(60,40,120,.06);
+  --kami-elev-2: 0 1px 2px rgba(60,40,120,.10), 0 2px 6px rgba(60,40,120,.08);
+  --kami-elev-3: 0 1px 3px rgba(60,40,120,.12), 0 6px 14px rgba(60,40,120,.10);
+  --kami-elev-4: 0 2px 4px rgba(60,40,120,.14), 0 10px 22px rgba(60,40,120,.12);
+  --kami-elev-5: 0 4px 8px rgba(60,40,120,.16), 0 16px 32px rgba(60,40,120,.14);
+  --kami-shadow: var(--kami-elev-1);
+  color-scheme: light;
+}
+
+html[data-theme="material"] body {
+  background: var(--kami-bg);
+  background-image: none;
+  /* No blur, no transparent overlays anywhere. */
+}
+
+/* Top app bar — opaque tonal state-layer surface */
+html[data-theme="material"] .kami-header {
+  background: var(--kami-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-theme-btn {
+  background: var(--kami-surface-3);
+  border-radius: 999px;
+  box-shadow: var(--kami-elev-1);
+}
+
+/* Hero */
+html[data-theme="material"] .kami-hero { padding-block: 2rem 3rem; }
+html[data-theme="material"] .kami-eyebrow {
+  letter-spacing: .12em;
+  font-weight: 600;
+  color: var(--kami-accent);
+  text-transform: uppercase;
+  font-size: .68rem;
+}
+html[data-theme="material"] .kami-hero h1 {
+  letter-spacing: -.018em;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  line-height: 1.1;
+}
+html[data-theme="material"] .kami-sub-lg { color: var(--kami-ink-dim); font-weight: 400; }
+html[data-theme="material"] .kami-badges li {
+  background: var(--kami-surface-3);
+  border: none;
+  border-radius: 999px;
+  padding: .35rem .85rem;
+  font-weight: 500;
+  font-size: .76rem;
+  letter-spacing: .04em;
+  color: var(--kami-ink);
+  box-shadow: none;
+}
+
+/* Title band */
+html[data-theme="material"] .kami-titlebar { border-bottom: none; padding-block: 1.2rem 1.4rem; }
+html[data-theme="material"] .kami-titlebar h1 { letter-spacing: -.018em; font-weight: 600; }
+
+/* Section heads — opaque tonal band */
+html[data-theme="material"] .kami-section-h {
+  border-top: none;
+  margin-top: 2.8rem;
+  padding: 1.4rem 1.4rem 1rem;
+  background: var(--kami-surface-3);
+  border-radius: var(--kami-radius-lg);
+  box-shadow: var(--kami-elev-1);
+}
+html[data-theme="material"] .kami-section-h h2 { font-weight: 600; letter-spacing: -.012em; }
+
+/* ─── LAYOUT: MD3 masonry of stacked paper ────────────────
+   CSS column flow stacks cards in packed columns. Each card
+   carries an accent ribbon at the top edge (currentColor strip
+   from --kami-accent) so they read as coloured paper layers.
+   No blur — surfaces are opaque and shadows do the work.
+   ──────────────────────────────────────────────────────── */
+html[data-theme="material"] .kami-grid {
+  display: block;
+  column-count: 3;
+  column-gap: 1.3rem;
+}
+@media (max-width: 900px) { html[data-theme="material"] .kami-grid { column-count: 2; } }
+@media (max-width: 560px) { html[data-theme="material"] .kami-grid { column-count: 1; } }
+html[data-theme="material"] .kami-grid > .kami-card {
+  break-inside: avoid;
+  display: block;
+  margin-bottom: 1.3rem;
+}
+html[data-theme="material"] .kami-card {
+  position: relative;
+  border: none;
+  background: var(--kami-surface);
+  box-shadow: var(--kami-elev-2);
+  padding: 1.6rem 1.4rem 1.4rem;
+  border-radius: var(--kami-radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Coloured accent ribbon at the top edge */
+html[data-theme="material"] .kami-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: var(--kami-accent);
+  border-radius: var(--kami-radius-lg) var(--kami-radius-lg) 0 0;
+}
+/* Vary the ribbon colour across cards so they feel like a stack of
+   different swatches. */
+html[data-theme="material"] .kami-grid > .kami-card:nth-child(4n+2)::before { background: #ffb1c8; }
+html[data-theme="material"] .kami-grid > .kami-card:nth-child(4n+3)::before { background: #b1e5ff; }
+html[data-theme="material"] .kami-grid > .kami-card:nth-child(4n+4)::before { background: #d5ffb1; }
+html[data-theme="material"] .kami-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--kami-elev-4);
+  background: var(--kami-surface-3);
+}
+html[data-theme="material"] .kami-card-title { font-weight: 600; font-size: 1.08rem; letter-spacing: -.012em; }
+html[data-theme="material"] .kami-card-desc { color: var(--kami-ink-dim); font-weight: 400; }
+html[data-theme="material"] .kami-card-tag {
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent);
+  border: none;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .65rem;
+  padding: .18rem .6rem;
+  border-radius: 999px;
+}
+
+/* Pills + buttons — capsule CTAs with elevation */
+html[data-theme="material"] .kami-pill {
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  background: var(--kami-surface);
+  border: none;
+  box-shadow: var(--kami-elev-1);
+}
+html[data-theme="material"] .kami-pill:hover {
+  background: var(--kami-surface-3);
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-pill[aria-pressed="true"],
+html[data-theme="material"] .kami-pill[aria-checked="true"] {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: transparent;
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-btn {
+  border-radius: 999px;
+  padding: .6rem 1.4rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  border: none;
+  background: var(--kami-surface-3);
+  box-shadow: var(--kami-elev-1);
+}
+html[data-theme="material"] .kami-btn:hover {
+  background: var(--kami-surface-4);
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  box-shadow: var(--kami-elev-3);
+}
+html[data-theme="material"] .kami-btn.is-primary:hover { box-shadow: var(--kami-elev-4); }
+html[data-theme="material"] .kami-btn.is-small { padding: .4rem 1.05rem; }
+
+/* Inputs — outlined text field with focused box-shadow */
+html[data-theme="material"] .kami-input,
+html[data-theme="material"] .kami-textarea {
+  background: var(--kami-surface-2);
+  border: 1px solid var(--kami-border-strong);
+  border-radius: var(--kami-radius);
+  backdrop-filter: none;
+}
+html[data-theme="material"] .kami-input:focus,
+html[data-theme="material"] .kami-textarea:focus {
+  border-color: var(--kami-accent);
+  box-shadow: 0 0 0 3px var(--kami-accent-soft);
+}
+html[data-theme="material"] .kami-search {
+  background: var(--kami-surface);
+  border-radius: 999px;
+  border: none;
+  box-shadow: var(--kami-elev-1);
+  padding-inline: 1.2rem;
+}
+html[data-theme="material"] .kami-out {
+  background: var(--kami-surface-2);
+  font-family: 'Roboto Mono', monospace;
+  border-radius: var(--kami-radius);
+}
+
+/* Tool main + about — opaque elevated paper */
+html[data-theme="material"] .kami-tool-main {
+  background: var(--kami-surface);
+  border: none;
+  border-radius: var(--kami-radius-lg);
+  box-shadow: var(--kami-elev-2);
+  padding: 1.8rem;
+}
+html[data-theme="material"] .kami-aside {
+  background: var(--kami-surface);
+  border: none;
+  border-radius: var(--kami-radius-lg);
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-about {
+  background: var(--kami-surface);
+  border-radius: var(--kami-radius-lg);
+  border-top: none;
+  margin-top: 2rem;
+  padding: 1.8rem;
+  box-shadow: var(--kami-elev-2);
+}
+html[data-theme="material"] .kami-about h3 { color: var(--kami-accent); font-weight: 600; letter-spacing: .03em; }
+
+/* Stats — small paper tiles */
+html[data-theme="material"] .kami-stat {
+  background: var(--kami-surface);
+  border: none;
+  border-radius: var(--kami-radius-lg);
+  box-shadow: var(--kami-elev-1);
+}
+html[data-theme="material"] .kami-stat b { font-weight: 600; }
+
+/* Help overlay — dialog with strong elevation */
+html[data-theme="material"] .kami-help-card {
+  background: var(--kami-surface);
+  border: none;
+  border-radius: 28px;
+  box-shadow: var(--kami-elev-5);
+  backdrop-filter: none;
+}
+html[data-theme="material"] .kami-help-section h4 { color: var(--kami-accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+html[data-theme="material"] .kami-shortcut kbd {
+  background: var(--kami-surface-3);
+  border-radius: 6px;
+  font-family: 'Roboto Mono', monospace;
+  box-shadow: var(--kami-elev-1);
+}
+
+/* Meta + footer */
+html[data-theme="material"] .kami-meta-tag {
+  background: var(--kami-accent-soft);
+  color: var(--kami-accent);
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: .15rem .65rem;
+}
+html[data-theme="material"] .kami-footer {
+  border-top: none;
+  background: var(--kami-surface-2);
+  margin-top: 3rem;
+  box-shadow: var(--kami-elev-1);
+}

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/components/BaseLayout.astro';
+import IndexPage from '@/components/IndexPage.astro';
+import type { IndexItem } from '@/components/IndexPage.astro';
+import { TOOLS, COLLECTIONS } from '@/lib/catalog/tools';
+import { withBase } from '@/lib/url';
+
+const items: IndexItem[] = TOOLS.map((t) => ({
+  title: t.name, blurb: t.blurb, href: withBase(`tools/${t.slug}`),
+  tag: t.collections[0], tags: t.collections,
+  text: `${t.name} ${t.blurb} ${t.keywords.join(' ')}`.toLowerCase(),
+}));
+const categories = COLLECTIONS.map((c) => ({
+  id: c.id, label: c.label,
+  count: TOOLS.filter((t) => t.collections.includes(c.id)).length,
+}));
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Open', href: withBase('') }, { label: 'Tools', current: true } ];
+---
+<BaseLayout
+  title="Tools — kamicrafts / open"
+  description={`${TOOLS.length} fast, browser-native tools. No login, no ads, no tracking.`}
+  crumbs={crumbs}
+  sibling={{ label: 'Toys', href: withBase('toys') }}
+>
+  <IndexPage
+    heading="Tools"
+    sub={`${TOOLS.length} fast, browser-native tools — no login, no ads, and no tracking.`}
+    items={items}
+    categories={categories}
+    searchPlaceholder={`search ${TOOLS.length} tools`}
+  />
+</BaseLayout>

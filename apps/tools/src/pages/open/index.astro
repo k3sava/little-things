@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/components/BaseLayout.astro';
+import { TOOLS, COLLECTIONS } from '@/lib/catalog/tools';
+import { withBase } from '@/lib/url';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Open', current: true } ];
+
+// Pick 3 example tools per cohort; prefer ones not yet shown in an earlier
+// cohort so we don't repeat the same tool names across cards.
+const usedToolNames = new Set<string>();
+const toolCohorts = COLLECTIONS.map((c) => {
+  const list = TOOLS.filter((t) => t.collections.includes(c.id));
+  const fresh = list.filter((t) => !usedToolNames.has(t.name));
+  const reused = list.filter((t) => usedToolNames.has(t.name));
+  const picks = [...fresh, ...reused].slice(0, 3);
+  picks.forEach((p) => usedToolNames.add(p.name));
+  return { id: c.id, label: c.label, count: list.length, examples: picks.map((t) => t.name).join(' · ') };
+}).filter((c) => c.count > 0);
+
+---
+<BaseLayout
+  title="kamicrafts / open — free browser tools"
+  description="A collection of fast, browser-native tools. No login, no ads, and no tracking. Made by Kami Creative Studio."
+  crumbs={crumbs}
+>
+  <div class="kami-shell">
+    <section class="kami-hero">
+      <span class="kami-eyebrow">kamicrafts / open</span>
+      <h1 class="kami-glow">A collection of <span class="kami-nbr">browser&#8209;native</span><br class="kami-hero-break" /> tools</h1>
+      <p class="kami-sub-lg">Fast, secure, useful, and free apps by Kami Creative Studio.</p>
+      <ul class="kami-badges">
+        <li>{TOOLS.length} tools</li>
+        <li>no account</li>
+        <li>no ads</li>
+        <li>no tracking</li>
+      </ul>
+    </section>
+
+    <section>
+      <header class="kami-section-h">
+        <h2 class="kami-glow">Tools</h2>
+        <a href={withBase('tools')} class="kami-link">browse all {TOOLS.length} tools &rarr;</a>
+      </header>
+      <div class="kami-grid">
+        {toolCohorts.map((c) => (
+          <a class="kami-card kami-cohort" href={`${withBase('tools')}?cat=${c.id}`}>
+            <span class="kami-card-title">{c.label}</span>
+            <span class="kami-card-desc">{c.examples}</span>
+            <span class="kami-card-tag">{c.count} {c.count === 1 ? 'tool' : 'tools'}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

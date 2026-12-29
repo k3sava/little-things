@@ -1,0 +1,447 @@
+/* ============================================================
+   SKIN: editorial — "Supplement"
+   Print magazine / newspaper supplement: Playfair display + Georgia
+   body, hairline rules, drop caps, two-column body copy on tools,
+   pull-quote treatment for splash titles, amber rule under section
+   heads. Different rhythm — calm + literary.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,700&display=swap');
+
+html[data-theme="editorial"] {
+  --kami-bg: #1c1611; --kami-bg-grad: none;
+  --kami-surface: #221a13; --kami-surface-2: #2a201a; --kami-surface-3: #34281e;
+  --kami-ink: #f3e9d6; --kami-ink-dim: #c6b594; --kami-ink-faint: #8e7d62;
+  --kami-border: #4a3a26; --kami-border-strong: #c89a4c;
+  --kami-accent: #d4a14c; --kami-accent-ink: #1c1611; --kami-accent-soft: rgba(212,161,76,.16);
+  --kami-glow: none; --kami-glow-strong: none;
+  --kami-shadow: 0 1px 0 rgba(255,255,255,.04);
+  --kami-radius: 0; --kami-radius-lg: 0; --kami-radius-pill: 0;
+  --kami-font-ui: 'Playfair Display','Georgia','Times New Roman',serif;
+  --kami-font-body: 'Source Serif 4','Georgia','Times New Roman',serif;
+  --kami-heading-case: none; --kami-heading-weight: 400; --kami-tracking: -0.012em; --kami-leading: 1.72;
+  --kami-motion-fast: 240ms; --kami-motion-base: 360ms; --kami-motion-slow: 520ms;
+  color-scheme: dark;
+}
+html[data-theme="editorial"][data-mode="light"] {
+  --kami-bg: #f8f5f0;
+  --kami-surface: #fdfaf5; --kami-surface-2: #f3ede4; --kami-surface-3: #ece4d4;
+  --kami-ink: #1a1209; --kami-ink-dim: #4a3f2f; --kami-ink-faint: #8a7a6a;
+  --kami-border: #d4c4a8; --kami-border-strong: #8b6914;
+  --kami-accent: #8b6914; --kami-accent-ink: #f8f5f0; --kami-accent-soft: rgba(139,105,20,.10);
+  --kami-shadow: 0 1px 0 rgba(26,18,9,.08);
+  color-scheme: light;
+}
+
+/* ─── Page background — paper-grain texture ─────────────── */
+html[data-theme="editorial"] body {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0, transparent 96%, rgba(212,161,76,.03) 100%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.012) 3px 4px);
+  background-attachment: fixed;
+}
+
+/* ─── Masthead (kami-header) ─────────────────────────────── */
+html[data-theme="editorial"] .kami-header {
+  backdrop-filter: none;
+  background: var(--kami-bg);
+  border-bottom: 1px solid var(--kami-border-strong);
+  box-shadow: 0 3px 0 var(--kami-border), 0 4px 0 transparent;
+}
+html[data-theme="editorial"] .kami-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
+  height: 1px; background: var(--kami-border);
+}
+html[data-theme="editorial"] .kami-crumbs { font-family: var(--kami-font-body); font-style: italic; }
+
+/* ─── Hero — feature-story headline ──────────────────────── */
+/* ════════════════════════════════════════════════════════════
+   LAYOUT REWRITE: editorial becomes a true newspaper spread.
+   - Hero turns into a 12-column grid where the eyebrow + title
+     span the masthead, the subtitle lives in a narrow side
+     column with a vertical rule, and the badges sit beneath as
+     a hairline-bordered byline.
+   - Section heads carry a folio (running head) on the right.
+   - The shell behaves like a print page: narrower max-width,
+     center-anchored, hairline column rules between cards.
+   ════════════════════════════════════════════════════════════ */
+html[data-theme="editorial"] .kami-shell {
+  max-width: 1080px;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+html[data-theme="editorial"] .kami-hero {
+  border-bottom: 1px solid var(--kami-border);
+  padding-block: 1.8rem 2.6rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  column-gap: 3rem;
+  align-items: end;
+}
+@media (max-width: 720px) { html[data-theme="editorial"] .kami-hero { grid-template-columns: 1fr; } }
+html[data-theme="editorial"] .kami-hero .kami-eyebrow { grid-column: 1; }
+html[data-theme="editorial"] .kami-hero h1 { grid-column: 1; }
+html[data-theme="editorial"] .kami-hero .kami-sub-lg { grid-column: 2; grid-row: 2 / 3; align-self: end; padding-bottom: .6rem; border-left: 1px solid var(--kami-accent); padding-left: 1.3rem; }
+html[data-theme="editorial"] .kami-hero .kami-badges { grid-column: 1 / -1; }
+@media (max-width: 720px) { html[data-theme="editorial"] .kami-hero .kami-sub-lg { grid-column: 1; grid-row: auto; border-left: none; padding-left: 0; } }
+html[data-theme="editorial"] .kami-hero::before {
+  content: ""; display: block;
+  border-top: 4px double var(--kami-border-strong);
+  margin-bottom: 1.6rem;
+}
+html[data-theme="editorial"] .kami-eyebrow {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: .82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kami-accent);
+  border-bottom: 1px solid var(--kami-border);
+  display: inline-block;
+  padding-bottom: .3rem;
+}
+html[data-theme="editorial"] .kami-hero h1 {
+  font-family: 'Playfair Display', var(--kami-font-ui);
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  max-width: 18ch;
+  margin-top: .7rem;
+}
+html[data-theme="editorial"] .kami-sub-lg {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--kami-ink-dim);
+  max-width: 40ch;
+  margin-top: 1rem;
+}
+html[data-theme="editorial"] .kami-badges { font-style: italic; }
+html[data-theme="editorial"] .kami-badges li {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .85rem;
+  border: none;
+  border-bottom: 1px solid var(--kami-border);
+  padding: 0 .2rem .15rem;
+}
+
+/* ─── Section heads — italic + amber rule ────────────────── */
+html[data-theme="editorial"] .kami-section-h {
+  border-top: 1px solid var(--kami-border);
+  margin-top: 2.4rem;
+  padding-top: 1.8rem;
+  position: relative;
+}
+/* Folio — page-number style running head on the right of each section */
+html[data-theme="editorial"] .kami-section-h::after {
+  content: counter(kami-section, decimal-leading-zero);
+  counter-increment: kami-section;
+  position: absolute;
+  top: -.7rem; right: 0;
+  background: var(--kami-bg);
+  padding: 0 .5rem;
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: .76rem;
+  color: var(--kami-accent);
+  letter-spacing: .08em;
+}
+html[data-theme="editorial"] .kami-shell { counter-reset: kami-section; }
+html[data-theme="editorial"] .kami-section-h::before {
+  content: ""; position: absolute; top: -1px; left: 0; width: 90px; height: 3px;
+  background: var(--kami-accent);
+}
+html[data-theme="editorial"] .kami-section-h h2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+}
+html[data-theme="editorial"] .kami-link {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  color: var(--kami-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ─── Title band on tool/toy pages ───────────────────────── */
+html[data-theme="editorial"] .kami-titlebar {
+  border-bottom: 3px double var(--kami-border-strong);
+  padding-block: .8rem 1.6rem;
+  margin-bottom: 2rem;
+}
+html[data-theme="editorial"] .kami-titlebar h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+html[data-theme="editorial"] .kami-sub {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--kami-ink-dim);
+}
+
+/* ─── LAYOUT REWRITE: newspaper columns ──────────────────────
+   .kami-grid stops being a grid — becomes a CSS multi-column flow,
+   like a print page. Cards become column-breakable blocks that fill
+   top-to-bottom, left-to-right.
+   ─────────────────────────────────────────────────────────── */
+html[data-theme="editorial"] .kami-grid {
+  display: block !important;
+  column-count: 3;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--kami-border);
+  border-top: 1px solid var(--kami-border-strong);
+  padding-top: 1.4rem;
+}
+@media (max-width: 900px) { html[data-theme="editorial"] .kami-grid { column-count: 2; } }
+@media (max-width: 560px) { html[data-theme="editorial"] .kami-grid { column-count: 1; } }
+html[data-theme="editorial"] .kami-grid > .kami-card { break-inside: avoid; display: block; margin-bottom: 1.4rem; }
+/* Related-tools section on tool/toy pages: use CSS grid (equal-height cards)
+   instead of newspaper columns — 3 related cards look better aligned. */
+html[data-theme="editorial"] .kami-section .kami-grid {
+  display: grid !important;
+  column-count: unset;
+  column-gap: unset;
+  column-rule: none;
+  border-top: none;
+  padding-top: 0;
+}
+html[data-theme="editorial"] .kami-section .kami-grid > .kami-card {
+  display: flex;
+  margin-bottom: 0;
+}
+
+/* About section — true 2-column body with column-rule */
+/* Only paragraphs use the 2-column flow. Numbered steps stay
+   single-column so the reading order top-to-bottom is preserved. */
+html[data-theme="editorial"] .kami-about > p {
+  column-count: 2; column-gap: 2rem;
+  column-rule: 1px solid var(--kami-border);
+}
+@media (max-width: 720px) {
+  html[data-theme="editorial"] .kami-about > p { column-count: 1; }
+}
+html[data-theme="editorial"] .kami-about > h2,
+html[data-theme="editorial"] .kami-about > h3 { column-span: all; }
+
+/* Cards — postcard / clipping aesthetic ──────────────── */
+html[data-theme="editorial"] .kami-card {
+  border: none;
+  border-top: 1px solid var(--kami-accent);
+  border-bottom: 1px solid var(--kami-border);
+  background: transparent;
+  padding: 1.2rem 0 1rem;
+  box-shadow: none;
+  position: relative;
+}
+html[data-theme="editorial"] .kami-card:hover {
+  transform: none;
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--kami-accent);
+}
+html[data-theme="editorial"] .kami-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+html[data-theme="editorial"] .kami-card-desc {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--kami-ink-dim);
+  margin-top: .5rem;
+}
+html[data-theme="editorial"] .kami-card-tag {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-family: var(--kami-font-body);
+  font-style: normal;
+  font-size: .58rem;
+  font-weight: 600;
+  border: none;
+  border-bottom: 1px solid var(--kami-accent);
+  padding: 0 .1rem .1rem;
+  color: var(--kami-accent);
+  margin-top: 1rem;
+}
+
+/* ─── Controls — italic prose buttons ────────────────────── */
+html[data-theme="editorial"] .kami-pill {
+  padding: .3rem .9rem;
+  font-style: italic;
+  font-family: var(--kami-font-body);
+  border-bottom: 1px solid var(--kami-border);
+  border-top: none; border-left: none; border-right: none;
+  border-radius: 0;
+}
+html[data-theme="editorial"] .kami-pill[aria-pressed="true"],
+html[data-theme="editorial"] .kami-pill[aria-checked="true"] {
+  background: transparent;
+  color: var(--kami-accent);
+  border-bottom: 2px solid var(--kami-accent);
+}
+html[data-theme="editorial"] .kami-pill-count {
+  font-style: normal;
+  font-variant-numeric: oldstyle-nums;
+}
+html[data-theme="editorial"] .kami-btn {
+  font-style: italic;
+  font-family: var(--kami-font-body);
+  letter-spacing: 0;
+}
+html[data-theme="editorial"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border: none;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 600;
+}
+html[data-theme="editorial"] .kami-search {
+  background: var(--kami-surface);
+  border-color: var(--kami-border);
+}
+html[data-theme="editorial"] .kami-search input {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: 1.02rem;
+}
+
+/* ─── Tool main + about — newspaper column layout ────────── */
+html[data-theme="editorial"] .kami-tool-main {
+  background: var(--kami-surface);
+  border-top: 4px double var(--kami-border-strong);
+  border-bottom: 1px solid var(--kami-border);
+  border-left: none; border-right: none;
+  padding: 1.6rem 1.4rem;
+}
+html[data-theme="editorial"] .kami-aside {
+  background: var(--kami-surface);
+  padding: 1.4rem;
+  border-top: 1px solid var(--kami-accent);
+  border-left: none; border-right: none; border-bottom: 1px solid var(--kami-border);
+}
+html[data-theme="editorial"] .kami-about {
+  border-top: 4px double var(--kami-border-strong);
+  margin-top: 2.5rem;
+  padding-top: 1.8rem;
+}
+html[data-theme="editorial"] .kami-about h2 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.7rem;
+}
+html[data-theme="editorial"] .kami-about h3 {
+  font-family: var(--kami-font-body);
+  font-variant-caps: small-caps;
+  letter-spacing: .08em;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--kami-accent);
+  margin-top: 1.4rem;
+}
+html[data-theme="editorial"] .kami-about p {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  font-variant-numeric: oldstyle-nums;
+}
+/* Drop-cap removed: it interacts badly with the 2-column column-count
+   layout below (first-letter floats out of its column and orphans the
+   first character into the adjacent column). The accent + Playfair
+   sub-heads carry enough identity without it. */
+html[data-theme="editorial"] .kami-about ol,
+html[data-theme="editorial"] .kami-about ul {
+  font-size: 1rem;
+  line-height: 1.72;
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* ─── I/O panes — typewriter + manuscript ────────────────── */
+html[data-theme="editorial"] .kami-textarea,
+html[data-theme="editorial"] .kami-input {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  background: transparent;
+  border: 1px solid var(--kami-border);
+}
+html[data-theme="editorial"] .kami-out {
+  font-family: 'Courier New', monospace;
+  font-size: .92rem;
+  line-height: 1.6;
+  font-style: normal;
+  background: var(--kami-surface-2);
+  border: 1px solid var(--kami-border);
+}
+html[data-theme="editorial"] .kami-theme-btn {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-weight: 600;
+}
+html[data-theme="editorial"] .kami-meta-tag {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--kami-font-body);
+  border-bottom: 1px solid var(--kami-border);
+  border-top: none; border-left: none; border-right: none;
+  border-radius: 0;
+  padding: 0 .35rem .1rem;
+}
+
+/* ─── Help overlay — letterpress card ───────────────────── */
+html[data-theme="editorial"] .kami-help-card {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-top: 4px double var(--kami-border-strong);
+  padding: 1.8rem 1.8rem 1.6rem;
+}
+html[data-theme="editorial"] .kami-help-h h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
+}
+html[data-theme="editorial"] .kami-help-section h4 {
+  font-family: var(--kami-font-body);
+  font-variant-caps: small-caps;
+  letter-spacing: .08em;
+  font-weight: 600;
+  color: var(--kami-accent);
+}
+html[data-theme="editorial"] .kami-shortcut {
+  font-family: var(--kami-font-body);
+  font-size: 1rem;
+}
+html[data-theme="editorial"] .kami-shortcut kbd {
+  font-family: 'Courier New', monospace;
+  font-style: normal;
+  background: transparent;
+  border: 1px solid var(--kami-border);
+}
+
+/* ─── Footer — colophon ──────────────────────────────────── */
+html[data-theme="editorial"] .kami-footer {
+  border-top: 3px double var(--kami-border-strong);
+}
+html[data-theme="editorial"] .kami-footer-inner {
+  font-family: var(--kami-font-body);
+  font-style: italic;
+  font-size: .92rem;
+  letter-spacing: 0;
+}

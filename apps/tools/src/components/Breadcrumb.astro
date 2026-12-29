@@ -1,0 +1,14 @@
+---
+export interface Crumb { label: string; href?: string; current?: boolean; }
+const { crumbs = [] } = Astro.props as { crumbs?: Crumb[] };
+---
+<nav class="kami-crumbs" aria-label="Breadcrumb">
+  {crumbs.map((c, i) => (
+    <>
+      {i > 0 && <span class="kami-crumb-sep" aria-hidden="true">&gt;</span>}
+      {c.href && !c.current
+        ? <a href={c.href}>{c.label}</a>
+        : <span aria-current="page">{c.label}</span>}
+    </>
+  ))}
+</nav>

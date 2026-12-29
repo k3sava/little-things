@@ -1,0 +1,52 @@
+---
+import { TOOLS } from '@/lib/catalog/tools';
+import { withBase } from '@/lib/url';
+
+const items = [
+  ...TOOLS.map((t) => ({ kind: 'tool', name: t.name, hint: t.collections.join(' · '), href: withBase(`tools/${t.slug}`), text: `${t.name} ${t.blurb} ${t.keywords.join(' ')}`.toLowerCase() })),
+];
+---
+<div id="kami-palette" class="kami-palette" hidden role="dialog" aria-modal="true" aria-labelledby="kami-palette-title">
+  <div class="kami-palette-card" role="document">
+    <input id="kami-palette-q" class="kami-palette-input" type="search" placeholder="Search tools… (try 'json' or 'wcag')" aria-label="Search" autocomplete="off" />
+    <ul id="kami-palette-list" class="kami-palette-list" role="listbox" aria-labelledby="kami-palette-title"></ul>
+    <div class="kami-palette-foot"><kbd>↑↓</kbd> move <kbd>↵</kbd> open <kbd>Esc</kbd> close</div>
+  </div>
+</div>
+<script type="application/json" id="kami-palette-data" set:html={JSON.stringify(items)} />
+<script>
+  const overlay = document.getElementById('kami-palette');
+  const q = document.getElementById('kami-palette-q') as HTMLInputElement | null;
+  const list = document.getElementById('kami-palette-list');
+  const data = JSON.parse(document.getElementById('kami-palette-data')?.textContent || '[]') as Array<{ kind: string; name: string; hint: string; href: string; text: string }>;
+  let active = 0; let filtered = data.slice(0, 8);
+
+  function render() {
+    if (!list) return;
+    list.innerHTML = filtered.map((it, i) => `<li role="option" class="kami-palette-item${i === active ? ' is-on' : ''}" data-href="${it.href}"><span class="kami-palette-kind">${it.kind}</span><span class="kami-palette-name">${it.name}</span><span class="kami-palette-hint">${it.hint}</span></li>`).join('');
+  }
+  function refilter() {
+    const term = (q?.value || '').toLowerCase().trim();
+    filtered = (term ? data.filter((it) => it.text.includes(term)) : data).slice(0, 20);
+    active = 0; render();
+  }
+  function open() { if (!overlay || !q) return; overlay.hidden = false; refilter(); requestAnimationFrame(() => q.focus()); }
+  function close() { if (overlay) overlay.hidden = true; }
+  function go() { const it = filtered[active]; if (it) { close(); location.href = it.href; } }
+
+  q?.addEventListener('input', refilter);
+  q?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(filtered.length - 1, active + 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(); }
+  });
+  list?.addEventListener('click', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('.kami-palette-item');
+    if (li) { const href = li.getAttribute('data-href'); if (href) location.href = href; }
+  });
+  overlay?.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); open(); }
+    else if (e.key === 'Escape' && overlay && !overlay.hidden) close();
+  });
+</script>

@@ -1,0 +1,65 @@
+---
+import Breadcrumb from './Breadcrumb.astro';
+import type { Crumb } from './Breadcrumb.astro';
+import { SKINS, BUILT } from '../lib/theme';
+const { crumbs = [] } = Astro.props as { crumbs?: Crumb[] };
+const builtSkins = SKINS.filter((s) => BUILT.includes(s.id));
+---
+<header class="kami-header">
+  <div class="kami-shell kami-header-inner">
+    <div class="kami-theme-wrap">
+      <button class="kami-theme-btn kami-glow" id="kami-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Change theme">
+        <span id="kami-theme-glyph">&gt;</span>
+      </button>
+      <div class="kami-picker" id="kami-picker" role="menu" hidden>
+        {builtSkins.map((s) => (
+          <button class="kami-picker-item" role="menuitemradio" aria-checked="false" data-skin={s.id}>
+            <span class="kami-picker-glyph">{s.glyph}</span>{s.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <Breadcrumb crumbs={crumbs} />
+
+    <div class="kami-header-actions">
+      <button class="kami-iconbtn" id="kami-mode-btn" aria-label="Toggle light or dark">&#9790;</button>
+      <button class="kami-iconbtn" id="kami-help-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { SKINS, setSkin, currentSkin, currentMode, cycleSkin, toggleMode, glyphOf } from '../lib/theme';
+
+  function refresh() {
+    const sk = currentSkin(), md = currentMode();
+    const g = document.getElementById('kami-theme-glyph'); if (g) g.textContent = glyphOf(sk);
+    const modeGlyph = md === 'light' ? '☀' : '☾';
+    const mb = document.getElementById('kami-mode-btn'); if (mb) mb.textContent = modeGlyph;
+    document.querySelectorAll('.kami-picker-item[data-skin]').forEach((b) => {
+      b.setAttribute('aria-checked', b.getAttribute('data-skin') === sk ? 'true' : 'false');
+    });
+  }
+
+  const btn = document.getElementById('kami-theme-btn');
+  const picker = document.getElementById('kami-picker');
+  function setOpen(open: boolean) { if (!picker || !btn) return; picker.hidden = !open; btn.setAttribute('aria-expanded', String(open)); }
+
+  btn?.addEventListener('click', (e) => { e.stopPropagation(); setOpen(picker?.hidden === true); });
+  document.addEventListener('click', () => setOpen(false));
+  picker?.addEventListener('click', (e) => e.stopPropagation());
+  document.querySelectorAll('.kami-picker-item[data-skin]').forEach((b) => {
+    b.addEventListener('click', () => { const id = b.getAttribute('data-skin'); if (id) setSkin(id); refresh(); setOpen(false); });
+  });
+  document.getElementById('kami-mode-btn')?.addEventListener('click', () => { toggleMode(); refresh(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target as HTMLElement | null;
+    if (t?.matches?.('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 't' || e.key === 'T') { cycleSkin(); refresh(); }
+    if (e.key === 'd' || e.key === 'D') { toggleMode(); refresh(); }
+    if (e.key === 'Escape') setOpen(false);
+  });
+  refresh();
+</script>

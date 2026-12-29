@@ -1,0 +1,120 @@
+/* ============================================================
+   KAMI — TOKEN CONTRACT  (the floor every skin must define)
+   :root carries the phosphor-dark baseline so the site is correct
+   even before JS sets [data-theme]/[data-mode]. Each skin re-declares
+   this same set under html[data-theme="X"]; the token-coverage CI gate
+   fails the build if any --kami-* is used without a definition.
+   ============================================================ */
+
+:root {
+  /* ── Surfaces ───────────────────────────────────────────── */
+  --kami-bg:            #0a0f0d;
+  --kami-bg-grad:       radial-gradient(140% 100% at 50% -10%, #11201b 0%, #0a0f0d 60%);
+  --kami-surface:       #0f1714;   /* cards, header, panels */
+  --kami-surface-2:     #0c1311;   /* insets: editor, code, wells */
+  --kami-surface-3:     #142019;   /* hover/elevated */
+
+  /* ── Ink ────────────────────────────────────────────────── */
+  --kami-ink:           #5df2a6;   /* primary text */
+  --kami-ink-dim:       #2f9e6a;   /* secondary text */
+  --kami-ink-faint:     #1f6b49;   /* tertiary / disabled */
+
+  /* ── Lines ──────────────────────────────────────────────── */
+  --kami-border:        rgba(93,242,166,.18);
+  --kami-border-strong: rgba(93,242,166,.34);
+
+  /* ── Accent ─────────────────────────────────────────────── */
+  --kami-accent:        #5df2a6;
+  --kami-accent-ink:    #07140d;   /* text on accent fills */
+  --kami-accent-soft:   rgba(93,242,166,.12); /* tint bg */
+
+  /* ── Effects ────────────────────────────────────────────── */
+  --kami-glow:          0 0 1px rgba(93,242,166,.55);
+  --kami-glow-strong:   0 0 8px rgba(93,242,166,.35);
+  --kami-shadow:        0 8px 30px rgba(0,0,0,.45);
+
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Each skin re-declares these THREE values to express its geometric
+     language. Pills are NOT automatically capsules — every skin picks. */
+  --kami-radius:        4px;   /* buttons, inputs, kbd, chips, search */
+  --kami-radius-lg:     6px;   /* cards, panels, asides, palette */
+  --kami-radius-pill:   6px;   /* pills, badges, bar, meta-tag */
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --kami-font-mono:     'SF Mono', 'Menlo', 'JetBrains Mono', ui-monospace, monospace;
+  --kami-font-ui:       var(--kami-font-mono);  /* phosphor: mono everywhere */
+  --kami-font-body:     var(--kami-font-mono);
+  --kami-heading-case:  none;       /* sentence case */
+  --kami-heading-weight:600;
+  --kami-tracking:      0;
+  --kami-leading:       1.55;
+
+  /* ── Chrome ─────────────────────────────────────────────── */
+  --kami-header-h:      48px;
+  --kami-maxw:          1120px;     /* content max width */
+  --kami-gap:           1rem;
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --kami-motion-fast:   120ms;
+  --kami-motion-base:   200ms;
+  --kami-motion-slow:   360ms;
+  --kami-ease:          cubic-bezier(.4, 0, .2, 1);
+
+  /* ── Focus ──────────────────────────────────────────────── */
+  --kami-focus:         0 0 0 2px var(--kami-bg), 0 0 0 4px var(--kami-accent);
+
+  /* ── Status (held roughly within identity; constant across skins) ── */
+  --kami-ok:            #5df2a6;
+  --kami-warn:          #f2c14e;
+  --kami-danger:        #ff6b6b;
+
+  color-scheme: dark;
+}
+
+/* ── Base reset ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--kami-bg-grad), var(--kami-bg);
+  background-attachment: fixed;
+  color: var(--kami-ink);
+  font-family: var(--kami-font-body);
+  font-size: 15px;
+  line-height: var(--kami-leading);
+  letter-spacing: var(--kami-tracking);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: var(--kami-font-ui);
+  font-weight: var(--kami-heading-weight);
+  text-transform: var(--kami-heading-case);
+  line-height: 1.2;
+  /* `pretty` fills lines naturally and only re-balances the last few lines
+     for orphan/widow control. `balance` (the previous default) pre-split
+     long titles at every comma even when line 1 had room. */
+  text-wrap: pretty;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+::selection { background: var(--kami-accent); color: var(--kami-accent-ink); }
+
+/* Visible, on-brand focus for keyboard users only */
+:focus-visible { outline: none; box-shadow: var(--kami-focus); border-radius: var(--kami-radius); }
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Skip link (a11y) */
+.kami-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--kami-accent); color: var(--kami-accent-ink);
+  padding: .5rem .9rem; border-radius: 0 0 var(--kami-radius) 0; font-size: .85rem;
+}
+.kami-skip:focus { left: 0; }

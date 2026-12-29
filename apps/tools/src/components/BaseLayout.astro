@@ -1,0 +1,212 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Palette from './Palette.astro';
+import type { Crumb } from './Breadcrumb.astro';
+import type { Sib } from './Footer.astro';
+import '../styles/contract.css';
+import '../styles/skins/phosphor.css';
+import '../styles/skins/brutalist.css';
+import '../styles/skins/editorial.css';
+import '../styles/skins/classic.css';
+import '../styles/skins/zen.css';
+import '../styles/skins/glass.css';
+import '../styles/skins/material.css';
+import '../styles/skins/metro.css';
+import '../styles/chrome.css';
+
+interface Shortcut { keys: string; desc: string }
+interface Props {
+  title: string;
+  description?: string;
+  crumbs?: Crumb[];
+  sibling?: Sib;
+  mainClass?: string;
+  /** Splash overlay payload — when set, the help overlay opens automatically
+   * on first visit and shows the rich per-page content. Pages without it
+   * (index pages, hub) get the minimal site-wide shortcut list. */
+  splash?: {
+    title?: string;
+    intro?: string;          // "What it does"
+    steps?: string[];        // "How to use it" numbered
+    shortcuts?: Shortcut[];  // tool-specific keyboard shortcuts
+  };
+  splashKey?: string;        // unique key for first-load sessionStorage
+}
+const {
+  title,
+  description = 'Fast, browser-native tools — no login, no ads, and no tracking.',
+  crumbs = [],
+  sibling,
+  mainClass = '',
+  splash,
+  splashKey,
+} = Astro.props as Props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const defaultOgImage = new URL('/open/og-default.png', Astro.site).href;
+// Site-wide shortcuts always visible at the bottom of the overlay.
+const SITE_SHORTCUTS: Shortcut[] = [
+  { keys: '⌘K · Ctrl K', desc: 'Open search palette' },
+  { keys: 'T',           desc: 'Cycle theme' },
+  { keys: 'D',           desc: 'Toggle light / dark' },
+  { keys: '?',           desc: 'Show this help' },
+  { keys: 'Esc',         desc: 'Close overlays' },
+];
+const splashShortcuts = splash?.shortcuts ?? [];
+const splashTitle = splash?.title ?? title;
+const autoOpenKey = splashKey ?? Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="kamicrafts / open" />
+    <meta property="og:image" content={defaultOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={defaultOgImage} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="sitemap" type="application/xml" href="/open/sitemap-index.xml" />
+    <link rel="alternate" type="text/markdown" href="/open/llms.txt" title="llms.txt for AI engines" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'WebPage',
+      name: title, description, url: canonical,
+      publisher: { '@type': 'Organization', name: 'Kami Creative Studio', url: 'https://kamicrafts.com/' },
+      author: { '@type': 'Person', name: 'Kesava Mandiga' },
+    })} />
+    <!-- FOUC-safe skin/mode set before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('kami.theme') || 'phosphor';
+          var m = localStorage.getItem('kami.mode');
+          if (!m) { m = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+          var e = document.documentElement;
+          e.setAttribute('data-theme', t);
+          e.setAttribute('data-mode', m);
+        } catch (_) {
+          var el = document.documentElement;
+          el.setAttribute('data-theme', 'phosphor');
+          el.setAttribute('data-mode', 'dark');
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="kami-skip" href="#main">Skip to content</a>
+    <Header crumbs={crumbs} />
+    <main id="main" class={`kami-main ${mainClass}`.trim()}>
+      <slot />
+    </main>
+    <Footer sibling={sibling} />
+
+    <Palette />
+
+    <div id="kami-help" class="kami-help" hidden role="dialog" aria-modal="true" aria-labelledby="kami-help-title" data-splash-key={autoOpenKey} data-autoopen={splash ? '1' : '0'}>
+      <div class="kami-help-card">
+        <div class="kami-help-h">
+          <h3 id="kami-help-title">{splash ? splashTitle : 'Keyboard shortcuts'}</h3>
+          <button class="kami-iconbtn" id="kami-help-close" aria-label="Close help">&times;</button>
+        </div>
+
+        <div class="kami-help-body">
+          {splash?.intro && (
+            <section class="kami-help-section">
+              <h4>What it does</h4>
+              <p>{splash.intro}</p>
+            </section>
+          )}
+
+          {splash?.steps && splash.steps.length > 0 && (
+            <section class="kami-help-section">
+              <h4>How to use it</h4>
+              <ol>{splash.steps.map((s) => <li>{s}</li>)}</ol>
+            </section>
+          )}
+
+          {splashShortcuts.length > 0 && (
+            <section class="kami-help-section">
+              <h4>{splash ? 'Tool shortcuts' : 'Keyboard shortcuts'}</h4>
+              {splashShortcuts.map((s) => (
+                <div class="kami-shortcut">
+                  <span>{s.desc}</span>
+                  <span class="keys">{s.keys.split('·').map((k, i, arr) => (
+                    <>
+                      <kbd>{k.trim()}</kbd>
+                      {i < arr.length - 1 && <span> · </span>}
+                    </>
+                  ))}</span>
+                </div>
+              ))}
+            </section>
+          )}
+
+          <section class="kami-help-section">
+            {splash && <h4>Site shortcuts</h4>}
+            {SITE_SHORTCUTS.map((s) => (
+              <div class="kami-shortcut">
+                <span>{s.desc}</span>
+                <span class="keys">{s.keys.split('·').map((k, i, arr) => (
+                  <>
+                    <kbd>{k.trim()}</kbd>
+                    {i < arr.length - 1 && <span> · </span>}
+                  </>
+                ))}</span>
+              </div>
+            ))}
+          </section>
+        </div>
+
+        {splash && (
+          <div class="kami-help-cta">
+            <button class="kami-btn is-primary" id="kami-help-got-it">Got it &mdash; let me try</button>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <script>
+      const help = document.getElementById('kami-help');
+      const helpBtn = document.getElementById('kami-help-btn');
+      const helpClose = document.getElementById('kami-help-close');
+      const helpGotIt = document.getElementById('kami-help-got-it');
+      function setHelp(open: boolean) { if (!help) return; help.hidden = !open; if (open) help.scrollTop = 0; }
+      helpBtn?.addEventListener('click', (e) => { e.preventDefault(); setHelp(true); });
+      helpClose?.addEventListener('click', () => setHelp(false));
+      helpGotIt?.addEventListener('click', () => setHelp(false));
+      help?.addEventListener('click', (e) => { if (e.target === help) setHelp(false); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setHelp(false);
+        if (e.key === '?' && !e.metaKey && !e.ctrlKey) {
+          const t = e.target as HTMLElement | null;
+          if (t?.matches?.('input, textarea, select, [contenteditable="true"]')) return;
+          e.preventDefault(); setHelp(true);
+        }
+      });
+      // First-load auto-open for pages that provide splash content.
+      // sessionStorage lets the same page re-open the splash within the same session
+      // only if the user dismisses and explicitly opens via `?`.
+      (() => {
+        if (!help) return;
+        if (help.getAttribute('data-autoopen') !== '1') return;
+        const key = 'kami.splash.' + (help.getAttribute('data-splash-key') || location.pathname);
+        try {
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, '1');
+        } catch (_) { /* private mode — still show */ }
+        // Wait a tick so the page can render first.
+        requestAnimationFrame(() => setHelp(true));
+      })();
+    </script>
+  </body>
+</html>

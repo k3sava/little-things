@@ -1,0 +1,279 @@
+/* ============================================================
+   SKIN: glass — "Liquid Light"
+   visionOS / Apple Vision Pro. Every surface is heavily blurred
+   translucent glass over an animated iridescent gradient sky.
+   No drop shadows anywhere — depth comes from inset light edges
+   only. Cards float in a 3D perspective wall with subtle tilt.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+html[data-theme="glass"] {
+  --kami-bg: #0a0a18;
+  --kami-bg-grad: linear-gradient(135deg, #0a1428 0%, #1a0a32 40%, #2a0a32 70%, #320a1e 100%);
+  --kami-surface: rgba(255,255,255,.045);
+  --kami-surface-2: rgba(255,255,255,.025);
+  --kami-surface-3: rgba(255,255,255,.10);
+  --kami-ink: #ffffff; --kami-ink-dim: #d9d9e0; --kami-ink-faint: #9090a0;
+  --kami-border: rgba(255,255,255,.14); --kami-border-strong: rgba(255,255,255,.30);
+  --kami-accent: #7df9ff; --kami-accent-ink: #04101a; --kami-accent-soft: rgba(125,249,255,.16);
+  --kami-glow: 0 0 24px rgba(125,249,255,.40); --kami-glow-strong: 0 0 48px rgba(125,249,255,.65);
+  /* Depth comes from inset highlights, not drop shadows. */
+  --kami-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    inset 1px 0 0 rgba(255,255,255,.06),
+    inset -1px 0 0 rgba(255,255,255,.06);
+  --kami-radius: 14px; --kami-radius-lg: 28px; --kami-radius-pill: 999px;
+  --kami-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --kami-font-body: var(--kami-font-ui);
+  --kami-heading-weight: 500; --kami-tracking: -0.018em; --kami-leading: 1.55;
+  --kami-motion-base: 520ms; --kami-ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+html[data-theme="glass"][data-mode="light"] {
+  --kami-bg: #eaf2ff;
+  --kami-bg-grad: linear-gradient(135deg, #d9ecff 0%, #e6dbff 35%, #ffdcec 70%, #ffe8d0 100%);
+  --kami-surface: rgba(255,255,255,.45); --kami-surface-2: rgba(255,255,255,.30); --kami-surface-3: rgba(255,255,255,.70);
+  --kami-ink: #1d1d1f; --kami-ink-dim: #4a4a55; --kami-ink-faint: #8e8e93;
+  --kami-border: rgba(255,255,255,.85); --kami-border-strong: rgba(255,255,255,.95);
+  --kami-accent: #5e5ce6; --kami-accent-ink: #ffffff; --kami-accent-soft: rgba(94,92,230,.16);
+  --kami-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(0,0,0,.04);
+  color-scheme: light;
+}
+
+html[data-theme="glass"] body {
+  background: var(--kami-bg-grad), var(--kami-bg);
+  background-attachment: fixed;
+  position: relative;
+}
+/* Big animated iridescent orbs behind everything. */
+html[data-theme="glass"] body::before {
+  content: ""; position: fixed; inset: -20%; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(125,249,255,.28) 0, transparent 32%),
+    radial-gradient(circle at 80% 70%, rgba(255,140,210,.24) 0, transparent 38%),
+    radial-gradient(circle at 50% 50%, rgba(190,140,255,.18) 0, transparent 60%),
+    radial-gradient(circle at 90% 15%, rgba(140,250,200,.16) 0, transparent 30%);
+  filter: blur(60px);
+  animation: glass-drift 28s ease-in-out infinite alternate;
+}
+@keyframes glass-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 2%) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="glass"] body::before { animation: none; }
+}
+
+/* Frosted chrome — heavy blur on every surface, no drop shadow. */
+html[data-theme="glass"] .kami-header {
+  background: color-mix(in srgb, var(--kami-bg) 40%, transparent);
+  backdrop-filter: saturate(180%) blur(40px);
+  -webkit-backdrop-filter: saturate(180%) blur(40px);
+  border-bottom: 1px solid var(--kami-border);
+  box-shadow: none;
+}
+html[data-theme="glass"] .kami-theme-btn {
+  background: var(--kami-surface-3);
+  backdrop-filter: blur(24px);
+  border-radius: 999px;
+  border: 1px solid var(--kami-border);
+}
+html[data-theme="glass"] .kami-card,
+html[data-theme="glass"] .kami-panel,
+html[data-theme="glass"] .kami-aside,
+html[data-theme="glass"] .kami-tool-main,
+html[data-theme="glass"] .kami-search,
+html[data-theme="glass"] .kami-help-card,
+html[data-theme="glass"] .kami-out,
+html[data-theme="glass"] .kami-stat,
+html[data-theme="glass"] .kami-about {
+  backdrop-filter: saturate(180%) blur(36px);
+  -webkit-backdrop-filter: saturate(180%) blur(36px);
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  box-shadow: var(--kami-shadow);
+}
+/* Picker must fully occlude page content — it's a popover that sits inside the
+   header's backdrop-filter stacking context, so its own backdrop-filter can't
+   reach the page background. Use a near-opaque fill instead. */
+html[data-theme="glass"] .kami-picker {
+  background: rgba(15, 14, 35, 0.94);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme="glass"][data-mode="light"] .kami-picker {
+  background: rgba(240, 238, 255, 0.96);
+  border: 1px solid rgba(255,255,255,.90);
+  box-shadow: 0 8px 32px rgba(80,70,180,.14), inset 0 1px 0 rgba(255,255,255,.95);
+}
+/* Textarea resize handle looks square against Glass's rounded surfaces — remove it */
+html[data-theme="glass"] .kami-textarea {
+  resize: none;
+}
+
+/* Hero — iridescent eyebrow, type that hints at depth */
+html[data-theme="glass"] .kami-hero { padding-block: 2.4rem 3.4rem; }
+html[data-theme="glass"] .kami-eyebrow {
+  background: linear-gradient(90deg, var(--kami-accent) 0%, #c084ff 50%, #ff84c8 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  letter-spacing: .12em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+html[data-theme="glass"] .kami-hero h1 {
+  letter-spacing: -.028em;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+  line-height: 1.02;
+  /* Subtle iridescent gradient on the heading itself. */
+  background: linear-gradient(180deg, var(--kami-ink) 0%, color-mix(in srgb, var(--kami-ink) 70%, var(--kami-accent)) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="glass"] .kami-sub-lg { font-weight: 400; color: var(--kami-ink-dim); }
+
+html[data-theme="glass"] .kami-badges li {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  backdrop-filter: blur(20px);
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+/* Title band */
+html[data-theme="glass"] .kami-titlebar { border-bottom: 1px solid var(--kami-border); padding-block: 1rem 1.6rem; }
+html[data-theme="glass"] .kami-titlebar h1 { letter-spacing: -.022em; font-weight: 600; }
+
+/* Section heads */
+html[data-theme="glass"] .kami-section-h {
+  border-top: 1px solid var(--kami-border);
+  margin-top: 2.6rem;
+  padding-top: 1.6rem;
+}
+html[data-theme="glass"] .kami-section-h h2 {
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+
+/* ─── LAYOUT: spatial perspective wall ─────────────────────
+   Cards live in a stage with `perspective`. They tilt slightly
+   into the page and lift forward on hover. Alternating rows
+   tilt in opposite directions to feel like a 3D wall.
+   ────────────────────────────────────────────────────────── */
+html[data-theme="glass"] .kami-grid {
+  gap: 1.4rem;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+html[data-theme="glass"] .kami-card {
+  transform: rotateX(3deg) rotateY(-2deg) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform var(--kami-motion-base) var(--kami-ease),
+              border-color var(--kami-motion-base);
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--kami-radius-lg);
+}
+html[data-theme="glass"] .kami-grid > .kami-card:nth-child(2n) { transform: rotateX(3deg) rotateY(2deg); }
+html[data-theme="glass"] .kami-grid > .kami-card:nth-child(3n) { transform: rotateX(1deg) rotateY(-3deg); }
+html[data-theme="glass"] .kami-card:hover {
+  transform: rotateX(0) rotateY(0) translateZ(40px) translateY(-4px);
+  border-color: var(--kami-border-strong);
+}
+html[data-theme="glass"] .kami-card-title { font-weight: 600; letter-spacing: -.015em; font-size: 1.05rem; }
+html[data-theme="glass"] .kami-card-desc { color: var(--kami-ink-dim); font-weight: 400; }
+html[data-theme="glass"] .kami-card-tag {
+  background: var(--kami-surface-3);
+  color: var(--kami-ink);
+  border: 1px solid var(--kami-border);
+  padding: .2rem .6rem;
+  letter-spacing: .06em;
+  font-size: .65rem;
+  font-weight: 500;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+}
+
+/* Pills — translucent capsules */
+html[data-theme="glass"] .kami-pill {
+  backdrop-filter: blur(18px);
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  border-radius: 999px;
+  font-weight: 500;
+  padding: .4rem 1.1rem;
+}
+html[data-theme="glass"] .kami-pill:hover { background: var(--kami-surface-3); }
+html[data-theme="glass"] .kami-pill[aria-pressed="true"],
+html[data-theme="glass"] .kami-pill[aria-checked="true"] {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+  box-shadow: var(--kami-glow), var(--kami-shadow);
+}
+
+/* Buttons */
+html[data-theme="glass"] .kami-btn {
+  border-radius: 999px;
+  padding: .55rem 1.25rem;
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  backdrop-filter: blur(20px);
+  font-weight: 500;
+}
+html[data-theme="glass"] .kami-btn:hover { background: var(--kami-surface-3); }
+html[data-theme="glass"] .kami-btn.is-primary {
+  background: var(--kami-accent);
+  color: var(--kami-accent-ink);
+  border-color: var(--kami-accent);
+  box-shadow: var(--kami-glow);
+}
+html[data-theme="glass"] .kami-btn.is-primary:hover { filter: brightness(1.05); box-shadow: var(--kami-glow-strong); }
+
+/* Inputs */
+html[data-theme="glass"] .kami-input,
+html[data-theme="glass"] .kami-textarea {
+  background: var(--kami-surface);
+  border: 1px solid var(--kami-border);
+  backdrop-filter: blur(20px);
+  border-radius: var(--kami-radius);
+}
+html[data-theme="glass"] .kami-input:focus,
+html[data-theme="glass"] .kami-textarea:focus { border-color: var(--kami-accent); box-shadow: 0 0 0 2px var(--kami-accent-soft); }
+html[data-theme="glass"] .kami-search { border-radius: 999px; padding-inline: 1.2rem; }
+html[data-theme="glass"] .kami-out {
+  font-family: 'SF Mono', 'JetBrains Mono', monospace;
+  background: var(--kami-surface-2);
+}
+
+/* Stats */
+html[data-theme="glass"] .kami-stat b { font-weight: 600; letter-spacing: -.015em; }
+
+/* Help overlay */
+html[data-theme="glass"] .kami-help-card { padding: 1.8rem; }
+html[data-theme="glass"] .kami-help-section h4 { font-weight: 600; letter-spacing: .06em; color: var(--kami-accent); text-transform: uppercase; }
+html[data-theme="glass"] .kami-shortcut kbd { background: var(--kami-surface-3); backdrop-filter: blur(12px); border-radius: 6px; }
+
+/* Tool main + about — depth via inset edges */
+html[data-theme="glass"] .kami-tool-main { padding: 1.6rem 1.7rem; }
+/* About box: the glass group rule gives it background+border+shadow but no radius.
+   Add the same radius the panel uses, plus even padding since it's now a full box. */
+html[data-theme="glass"] .kami-about {
+  border-radius: var(--kami-radius-lg);
+  padding: 1.4rem 1.6rem;
+  border-top: none; /* base chrome.css sets border-top only; group rule sets full border */
+}
+
+/* Footer */
+html[data-theme="glass"] .kami-footer {
+  border-top: 1px solid var(--kami-border);
+  background: color-mix(in srgb, var(--kami-bg) 30%, transparent);
+  backdrop-filter: blur(28px);
+  box-shadow: none;
+}
